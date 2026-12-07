@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>RobloxCursorChangerSetup</AssemblyName>
+    <RootNamespace>RobloxCursorChanger.Setup</RootNamespace>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PayloadPath Condition="'$(PayloadPath)' == ''">$(MSBuildThisFileDirectory)..\..\artifacts\app\RobloxCursorChanger.exe</PayloadPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Shared\*.cs" Link="Shared\%(Filename)%(Extension)" />
+    <Page Include="..\Shared\Theme.xaml" Link="Theme.xaml" />
+    <Resource Include="..\Shared\app.ico" Link="app.ico" />
+    <Reference Include="Microsoft.CSharp" />
+    <EmbeddedResource Include="$(PayloadPath)" LogicalName="payload.exe" />
+  </ItemGroup>
+  <Target Name="CheckPayload" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(PayloadPath)')" Text="Build the app first (run build.ps1). Missing: $(PayloadPath)" />
+  </Target>
+</Project>

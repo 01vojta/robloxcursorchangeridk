@@ -1,0 +1,34 @@
+name: Release
+
+# Push a tag like v2.0.1 and this builds the installer and attaches it to a GitHub release.
+# The app's update checker looks at the latest release for an asset ending in "Setup.exe".
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1 -Version "${{ github.ref_name }}"
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag artifacts/release/* --clobber
+          } else {
+            gh release create $tag artifacts/release/* --title "Cursor Changer $tag" --generate-notes
+          }
