@@ -283,7 +283,8 @@ namespace RobloxCursorChanger
 
         async Task RefreshTargetsAsync()
         {
-            var found = await Task.Run(() => LauncherDetector.Detect());
+            var custom = _settings.CustomLaunchers.ToList();
+            var found = await Task.Run(() => LauncherDetector.Detect(custom));
             foreach (var t in _targets) t.PropertyChanged -= Target_PropertyChanged;
             _targets.Clear();
             foreach (var t in found)
@@ -311,6 +312,42 @@ namespace RobloxCursorChanger
         }
 
         async void Rescan_Click(object sender, RoutedEventArgs e) => await RefreshTargetsAsync();
+
+        async void AddLauncher_Click(object sender, RoutedEventArgs e)
+        {
+            string dir;
+            using (var dlg = new System.Windows.Forms.FolderBrowserDialog
+            {
+                Description = "Pick your launcher's folder (the one with Versions or Modifications inside), or a Roblox version folder.",
+                SelectedPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                ShowNewFolderButton = false,
+            })
+            {
+                if (dlg.ShowDialog() != System.Windows.Forms.DialogResult.OK) return;
+                dir = dlg.SelectedPath;
+            }
+
+            var probe = await Task.Run(() => LauncherDetector.ProbeCustom(dir));
+            if (!probe.IsAvailable)
+            {
+                SetStatus($"No Roblox found in {dir}. Pick the folder that has Versions or Modifications inside, or a version folder with RobloxPlayerBeta.exe.", Tone.Warn);
+                return;
+            }
+            if (!_settings.CustomLaunchers.Any(d => d.Equals(dir, StringComparison.OrdinalIgnoreCase))) _settings.CustomLaunchers.Add(dir);
+            _settings.DisabledTargets.Remove(probe.Id);
+            _settings.Save();
+            await RefreshTargetsAsync();
+            SetStatus($"Added {probe.Name}. It's turned on under Where to apply.", Tone.Ok);
+        }
+
+        async void RemoveLauncher_Click(object sender, RoutedEventArgs e)
+        {
+            if (!((sender as FrameworkElement)?.DataContext is TargetModel t)) return;
+            _settings.CustomLaunchers.RemoveAll(d => d.TrimEnd('\\').Equals(t.Target.RootDir.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase));
+            _settings.Save();
+            await RefreshTargetsAsync();
+            SetStatus($"Removed {t.Name} from the list.");
+        }
 
         // ---------- apply / restore ----------
 

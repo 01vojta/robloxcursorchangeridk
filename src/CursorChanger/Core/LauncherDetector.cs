@@ -41,6 +41,8 @@ namespace RobloxCursorChanger.Core
         public string ModsDir { get; set; }
         public List<string> PlayerVersionDirs { get; } = new List<string>();
         public string Warning { get; set; }
+        /// <summary>A folder the user added by hand.</summary>
+        public bool IsCustom { get; set; }
 
         public bool IsAvailable => PlayerVersionDirs.Count > 0 || ModsDir != null;
     }
@@ -50,7 +52,8 @@ namespace RobloxCursorChanger.Core
         static readonly string[] VersionFolders = { "Versions", "RblxVersions", @"Roblox\Versions" };
         const string PlayerExe = "RobloxPlayerBeta.exe";
 
-        public static List<LaunchTarget> Detect()
+        /// <param name="customDirs">Launcher folders the user added by hand (any name, any place).</param>
+        public static List<LaunchTarget> Detect(IEnumerable<string> customDirs = null)
         {
             var local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -85,6 +88,15 @@ namespace RobloxCursorChanger.Core
                 if (t != null) bootstrappers.Add(t);
             }
             result.AddRange(bootstrappers.OrderBy(b => b.Name, StringComparer.OrdinalIgnoreCase));
+
+            foreach (var dir in customDirs ?? Enumerable.Empty<string>())
+            {
+                if (string.IsNullOrWhiteSpace(dir)) continue;
+                var existing = result.FirstOrDefault(t => Norm(t.RootDir).Equals(Norm(dir), StringComparison.OrdinalIgnoreCase));
+                if (existing != null) { existing.IsCustom = true; continue; }
+                var custom = ProbeCustom(dir);
+                if (custom != null) result.Add(custom);
+            }
             return result;
         }
 
@@ -94,7 +106,45 @@ namespace RobloxCursorChanger.Core
             catch { return false; }
         }
 
-        static LaunchTarget Probe(string dir)
+        /// <summary>
+        /// Probes a folder the user picked. Accepts a launcher folder (with Versions/Modifications),
+        /// a Versions folder, or a single Roblox version folder. A missing folder still shows, as "Not found".
+        /// </summary>
+        public static LaunchTarget ProbeCustom(string dir)
+        {
+            var t = Probe(dir, strict: false) ?? new LaunchTarget
+            {
+                Id = "path:" + Norm(dir).ToLowerInvariant(),
+                Name = Path.GetFileName(dir.TrimEnd('\\', '/')),
+                RootDir = dir,
+            };
+            if (Directory.Exists(dir))
+            {
+                if (File.Exists(Path.Combine(dir, PlayerExe)) && !t.PlayerVersionDirs.Contains(dir)) t.PlayerVersionDirs.Add(dir);
+                foreach (var d in FindPlayerDirs(dir)) if (!t.PlayerVersionDirs.Contains(d)) t.PlayerVersionDirs.Add(d);
+            }
+            t.IsCustom = true;
+            t.Name = FriendlyName(dir);
+            return t;
+        }
+
+        /// <summary>"...\Fishstrap\Versionsersion-abc" is shown as "Fishstrap".</summary>
+        static string FriendlyName(string dir)
+        {
+            var parts = Norm(dir).Split(Path.DirectorySeparatorChar).Where(p => p.Length > 0).ToList();
+            while (parts.Count > 1)
+            {
+                var last = parts[parts.Count - 1];
+                if (last.StartsWith("version-", StringComparison.OrdinalIgnoreCase)
+                    || VersionFolders.Any(v => v.Equals(last, StringComparison.OrdinalIgnoreCase))
+                    || last.Equals("Roblox", StringComparison.OrdinalIgnoreCase) && parts.Count > 2 && parts[parts.Count - 2].IndexOf("strap", StringComparison.OrdinalIgnoreCase) >= 0)
+                    parts.RemoveAt(parts.Count - 1);
+                else break;
+            }
+            return parts[parts.Count - 1];
+        }
+
+        static LaunchTarget Probe(string dir, bool strict = true)
         {
             if (!Directory.Exists(dir)) return null;
             var name = Path.GetFileName(dir.TrimEnd('\\', '/'));
@@ -108,7 +158,7 @@ namespace RobloxCursorChanger.Core
                 if (!hasMods) return null;
                 bool looksLikeLauncher = name.IndexOf("strap", StringComparison.OrdinalIgnoreCase) >= 0
                                          || File.Exists(Path.Combine(dir, name + ".exe"));
-                if (!looksLikeLauncher) return null;
+                if (!looksLikeLauncher && strict) return null;
             }
 
             var t = new LaunchTarget

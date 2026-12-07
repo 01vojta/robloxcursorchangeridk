@@ -7,25 +7,25 @@
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="70" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" />
     </WindowChrome.WindowChrome>
-    <Border BorderBrush="{StaticResource Ink}" BorderThickness="2.5">
+    <Border BorderBrush="{StaticResource TealDark}" BorderThickness="2">
         <StackPanel Margin="26,20,26,24">
             <Grid Height="50">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Grid Width="42" Height="42">
-                        <Border Margin="3,3,0,0" CornerRadius="12" Background="{StaticResource CoralDark}" />
-                        <Border Margin="0,0,3,3" CornerRadius="12" Background="{StaticResource Yellow}" BorderBrush="{StaticResource Ink}" BorderThickness="2.5">
+                        <Border Margin="3,3,0,0" CornerRadius="6" Background="{StaticResource OrangeDark}" />
+                        <Border Margin="0,0,3,3" CornerRadius="6" Background="{StaticResource Orange}">
                             <Path Data="{StaticResource CursorGlyph}" Fill="White" Stroke="{StaticResource Ink}" StrokeThickness="2.2"
                                   StrokeLineJoin="Round" Stretch="Uniform" Height="22" Margin="2,1,0,0" />
                         </Border>
                     </Grid>
                     <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
-                        <TextBlock Text="Cursor Changer" Style="{StaticResource H1}" FontSize="20" />
+                        <TextBlock Text="CURSOR CHANGER" Style="{StaticResource H1}" FontSize="20" />
                         <TextBlock x:Name="VersionText" Style="{StaticResource Muted}" Text="Setup" />
                     </StackPanel>
                 </StackPanel>
                 <Button Style="{StaticResource TitleButton}" HorizontalAlignment="Right" VerticalAlignment="Center" Click="Cancel_Click"
-                        Background="{StaticResource CoralSoft}" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close">
-                    <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{StaticResource Ink}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                        Background="{StaticResource Coral}" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close">
+                    <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="White" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                 </Button>
             </Grid>
 

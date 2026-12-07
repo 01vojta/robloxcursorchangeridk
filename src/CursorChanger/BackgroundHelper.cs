@@ -93,7 +93,7 @@ namespace RobloxCursorChanger
 
                 var report = await Task.Run(() =>
                 {
-                    var targets = LauncherDetector.Detect()
+                    var targets = LauncherDetector.Detect(settings.CustomLaunchers)
                         .Where(t => t.IsAvailable && !settings.DisabledTargets.Contains(t.Id))
                         .ToList();
                     return CursorApplier.Reapply(targets);

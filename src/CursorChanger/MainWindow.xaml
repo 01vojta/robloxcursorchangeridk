@@ -15,16 +15,15 @@
 
         <DataTemplate x:Key="SlotTemplate">
             <Grid Margin="0,0,14,14" AllowDrop="True" Drop="Slot_Drop" DragOver="Slot_DragOver">
-                <Border Margin="4,4,0,0" CornerRadius="18" Background="{StaticResource Shadow}" />
-                <Border Margin="0,0,4,4" CornerRadius="18" Background="{StaticResource PaperWarm}"
-                        BorderBrush="{StaticResource Ink}" BorderThickness="2.5" Padding="14">
+                <Border Margin="4,4,0,0" CornerRadius="6" Background="{StaticResource Shadow}" />
+                <Border Margin="0,0,4,4" CornerRadius="6" Background="{StaticResource PaperWarm}" Padding="14">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Border Width="84" Height="84" CornerRadius="14" Background="{StaticResource Checker}"
-                                BorderBrush="{StaticResource Ink}" BorderThickness="2.5" ClipToBounds="True">
+                        <Border Width="84" Height="84" CornerRadius="4" Background="{StaticResource Checker}"
+                                BorderBrush="{StaticResource Teal}" BorderThickness="3" ClipToBounds="True">
                             <Grid>
                                 <Image Source="{Binding Preview}" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
                                 <TextBlock Text="default" Style="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"
@@ -32,7 +31,7 @@
                             </Grid>
                         </Border>
                         <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding DisplayName}" Style="{StaticResource H2}" />
+                            <TextBlock Text="{Binding DisplayName, Converter={StaticResource Upper}}" Style="{StaticResource H2}" />
                             <TextBlock Text="{Binding Hint}" Style="{StaticResource Muted}" Margin="0,1,0,0" />
                             <TextBlock Text="{Binding SourceLabel}" Style="{StaticResource Body}" FontSize="12" Margin="0,6,0,8"
                                        TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding SourcePath}" />
@@ -64,19 +63,22 @@
                 </Grid.ColumnDefinitions>
                 <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding IsEnabled}" IsEnabled="{Binding IsAvailable}" VerticalAlignment="Top" Margin="0,2,0,0" />
                 <StackPanel Grid.Column="1" Margin="10,0,8,0">
-                    <TextBlock Text="{Binding Name}" Style="{StaticResource Body}" FontWeight="Heavy" FontSize="14" />
+                    <TextBlock Text="{Binding Name, Converter={StaticResource Upper}}" Style="{StaticResource H2}" FontSize="13.5" TextWrapping="Wrap" />
                     <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" />
                     <TextBlock Text="{Binding Warning}" Style="{StaticResource Body}" FontSize="12" Foreground="{StaticResource CoralDark}" Margin="0,2,0,0"
                                Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}" />
                 </StackPanel>
-                <Border Grid.Column="2" x:Name="Chip" Style="{StaticResource Chip}" Background="{StaticResource TealSoft}" VerticalAlignment="Top" Margin="0,3,0,0">
-                    <TextBlock Text="{Binding Status}" FontSize="11.5" FontWeight="Heavy" Foreground="{StaticResource Ink}" />
-                </Border>
+                <StackPanel Grid.Column="2" VerticalAlignment="Top" Margin="0,3,0,0">
+                    <Border x:Name="Chip" Style="{StaticResource Chip}" Background="{StaticResource TealSoft}">
+                        <TextBlock Text="{Binding Status, Converter={StaticResource Upper}}" FontSize="11" FontWeight="Black" FontStyle="Italic" Foreground="{StaticResource TealDark}" />
+                    </Border>
+                    <Button Content="Remove" Style="{StaticResource SmallButton}" FontSize="10.5" Padding="8,3" Margin="0,8,0,0" HorizontalAlignment="Right"
+                            Click="RemoveLauncher_Click" ToolTip="Stop using this folder" Visibility="{Binding IsCustom, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
             </Grid>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding IsAvailable}" Value="False">
                     <Setter TargetName="Chip" Property="Background" Value="{StaticResource Stripes}" />
-                    <Setter TargetName="Chip" Property="BorderBrush" Value="#B9AEC2" />
                 </DataTrigger>
             </DataTemplate.Triggers>
         </DataTemplate>
@@ -86,16 +88,15 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ListBoxItem">
-                        <Border x:Name="B" CornerRadius="11" Padding="10,6" Margin="0,0,0,5" Background="Transparent" BorderBrush="Transparent" BorderThickness="2">
+                        <Border x:Name="B" CornerRadius="3" Padding="10,6" Margin="0,0,0,4" Background="Transparent">
                             <ContentPresenter />
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="B" Property="Background" Value="{StaticResource YellowSoft}" />
+                                <Setter TargetName="B" Property="Background" Value="#86D3D2" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
                                 <Setter TargetName="B" Property="Background" Value="{StaticResource Yellow}" />
-                                <Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Ink}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -116,28 +117,28 @@
             <Grid Grid.Row="0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <Grid Width="42" Height="42">
-                        <Border Margin="3,3,0,0" CornerRadius="12" Background="{StaticResource CoralDark}" />
-                        <Border Margin="0,0,3,3" CornerRadius="12" Background="{StaticResource Yellow}" BorderBrush="{StaticResource Ink}" BorderThickness="2.5">
+                        <Border Margin="3,3,0,0" CornerRadius="6" Background="{StaticResource OrangeDark}" />
+                        <Border Margin="0,0,3,3" CornerRadius="6" Background="{StaticResource Orange}">
                             <Path Data="{StaticResource CursorGlyph}" Fill="White" Stroke="{StaticResource Ink}" StrokeThickness="2.2"
                                   StrokeLineJoin="Round" Stretch="Uniform" Height="22" Margin="2,1,0,0" />
                         </Border>
                     </Grid>
-                    <TextBlock Text="Cursor Changer" Style="{StaticResource H1}" Margin="12,0,0,0" VerticalAlignment="Center" />
-                    <TextBlock Text="for Roblox" Style="{StaticResource Muted}" FontSize="14" FontWeight="Bold" Margin="8,5,0,0" VerticalAlignment="Center" />
+                    <TextBlock Text="CURSOR CHANGER" Style="{StaticResource H1}" Margin="12,0,0,0" VerticalAlignment="Center" />
+                    <TextBlock Text="FOR ROBLOX" Style="{StaticResource Muted}" FontSize="14" FontWeight="Black" FontStyle="Italic" Margin="8,5,0,0" VerticalAlignment="Center" />
                     <Border Style="{StaticResource Chip}" Background="{StaticResource TealSoft}" Margin="12,2,0,0">
-                        <TextBlock x:Name="VersionText" Text="v2.0.0" FontSize="11.5" FontWeight="Heavy" Foreground="{StaticResource Ink}" />
+                        <TextBlock x:Name="VersionText" Text="v2.0.0" FontSize="11.5" FontWeight="Black" FontStyle="Italic" Foreground="{StaticResource TealDark}" />
                     </Border>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button x:Name="UpdateButton" Style="{StaticResource SmallYellowButton}" Content="Update ready" Visibility="Collapsed"
+                    <Button x:Name="UpdateButton" Style="{StaticResource OrangeButton}" FontSize="12" Padding="11,5" Content="Update ready" Visibility="Collapsed"
                             Click="Update_Click" Margin="0,0,12,0" WindowChrome.IsHitTestVisibleInChrome="True" />
                     <Button Style="{StaticResource SmallButton}" Content="Check for updates" Click="CheckUpdates_Click" Margin="0,0,12,0"
                             WindowChrome.IsHitTestVisibleInChrome="True" x:Name="CheckUpdatesButton" />
                     <Button Style="{StaticResource TitleButton}" Click="Minimize_Click" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Minimize">
-                        <Rectangle Width="12" Height="2.5" Fill="{StaticResource Ink}" RadiusX="1" RadiusY="1" />
+                        <Rectangle Width="13" Height="3" Fill="White" RadiusX="1" RadiusY="1" />
                     </Button>
-                    <Button Style="{StaticResource TitleButton}" Click="Close_Click" Background="{StaticResource CoralSoft}" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close">
-                        <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{StaticResource Ink}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    <Button Style="{StaticResource TitleButton}" Click="Close_Click" Background="{StaticResource Coral}" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close">
+                        <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="White" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                     </Button>
                 </StackPanel>
             </Grid>
@@ -155,7 +156,7 @@
                     <StackPanel Grid.Column="0">
                         <ContentControl Style="{StaticResource Card}">
                             <StackPanel>
-                                <TextBlock Text="Your cursors" Style="{StaticResource H2}" FontSize="18" />
+                                <TextBlock Text="YOUR CURSORS" Style="{StaticResource H2}" FontSize="18" />
                                 <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,14"
                                            Text="Pick a picture or a Roblox decal ID for each one. Drop a picture onto a card works too. Empty ones keep Roblox's look." />
                                 <ItemsControl x:Name="SlotsList" ItemTemplate="{StaticResource SlotTemplate}" Margin="0,0,-14,-14">
@@ -179,7 +180,7 @@
                         <ContentControl Style="{StaticResource Card}" Margin="0,16,0,0">
                             <StackPanel>
                                 <Grid>
-                                    <TextBlock Text="Size" Style="{StaticResource H2}" />
+                                    <TextBlock Text="SIZE" Style="{StaticResource H2}" />
                                     <TextBlock Text="64 is the size Roblox uses" Style="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                                 </Grid>
                                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
@@ -208,10 +209,15 @@
                         <ContentControl Style="{StaticResource Card}">
                             <StackPanel>
                                 <Grid Margin="0,0,0,12">
-                                    <TextBlock Text="Where to apply" Style="{StaticResource H2}" VerticalAlignment="Center" />
-                                    <Button Content="Rescan" Style="{StaticResource SmallButton}" HorizontalAlignment="Right" Click="Rescan_Click" />
+                                    <TextBlock Text="WHERE TO APPLY" Style="{StaticResource H2}" VerticalAlignment="Center" />
+                                    <Button Content="Rescan" Style="{StaticResource SmallTealButton}" HorizontalAlignment="Right" Click="Rescan_Click" />
                                 </Grid>
                                 <ItemsControl x:Name="TargetsList" ItemTemplate="{StaticResource TargetTemplate}" />
+                                <Grid Margin="0,4,0,0">
+                                    <TextBlock Text="Launcher not listed?" Style="{StaticResource Muted}" VerticalAlignment="Center" />
+                                    <Button Content="Add launcher folder" Style="{StaticResource SmallYellowButton}" HorizontalAlignment="Right" Click="AddLauncher_Click"
+                                            ToolTip="Pick the launcher's folder, its Versions folder, or a Roblox version folder" />
+                                </Grid>
                                 <TextBlock x:Name="NoTargetsText" Style="{StaticResource Muted}" Visibility="Collapsed"
                                            Text="No Roblox found. Install Roblox or open your launcher once, then press Rescan." />
                             </StackPanel>
@@ -220,16 +226,16 @@
                         <ContentControl Style="{StaticResource Card}" Margin="0,16,0,0">
                             <StackPanel>
                                 <Grid Margin="0,0,0,10">
-                                    <TextBlock Text="Presets" Style="{StaticResource H2}" VerticalAlignment="Center" />
-                                    <Button Content="Open folder" Style="{StaticResource SmallButton}" HorizontalAlignment="Right" Click="OpenPresets_Click" />
+                                    <TextBlock Text="PRESETS" Style="{StaticResource H2}" VerticalAlignment="Center" />
+                                    <Button Content="Open folder" Style="{StaticResource SmallTealButton}" HorizontalAlignment="Right" Click="OpenPresets_Click" />
                                 </Grid>
-                                <Border CornerRadius="13" BorderBrush="{StaticResource Ink}" BorderThickness="2.5" Background="{StaticResource PaperWarm}" Padding="6,6,6,1" Height="118">
+                                <Border CornerRadius="4" Background="{StaticResource Teal}" Padding="8,8,6,4" Height="124">
                                     <Grid>
                                         <ListBox x:Name="PresetList" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource PresetItem}"
                                                  SelectionChanged="PresetList_SelectionChanged" MouseDoubleClick="PresetList_DoubleClick"
-                                                 FontWeight="Bold" FontSize="13.5" Foreground="{StaticResource Ink}"
+                                                 FontWeight="Black" FontStyle="Italic" FontSize="13.5" Foreground="{StaticResource Ink}"
                                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
-                                        <TextBlock x:Name="NoPresetsText" Style="{StaticResource Muted}" Text="No presets yet. Type a name and press Save."
+                                        <TextBlock x:Name="NoPresetsText" Style="{StaticResource Body}" Foreground="White" Text="No presets yet. Type a name and press Save."
                                                    HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="10" />
                                     </Grid>
                                 </Border>
@@ -244,7 +250,7 @@
 
                         <ContentControl Style="{StaticResource Card}" Margin="0,16,0,0">
                             <StackPanel>
-                                <TextBlock Text="Options" Style="{StaticResource H2}" Margin="0,0,0,12" />
+                                <TextBlock Text="OPTIONS" Style="{StaticResource H2}" Margin="0,0,0,12" />
                                 <CheckBox x:Name="KeepToggle" Style="{StaticResource Toggle}" Checked="KeepToggle_Changed" Unchecked="KeepToggle_Changed">
                                     <StackPanel>
                                         <TextBlock Text="Keep cursors after Roblox updates" Style="{StaticResource Body}" FontWeight="Heavy" />
@@ -270,10 +276,10 @@
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <Grid>
-                    <Border Margin="4,4,0,0" CornerRadius="18" Background="{StaticResource Shadow}" />
-                    <Border Margin="0,0,4,4" CornerRadius="18" Background="{StaticResource Paper}" BorderBrush="{StaticResource Ink}" BorderThickness="2.5" Padding="14,10">
+                    <Border Margin="5,5,0,0" CornerRadius="6" Background="{StaticResource Shadow}" />
+                    <Border Margin="0,0,5,5" CornerRadius="6" Background="{StaticResource Paper}" Padding="14,10">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse x:Name="StatusDot" Width="14" Height="14" Fill="{StaticResource Teal}" Stroke="{StaticResource Ink}" StrokeThickness="2" VerticalAlignment="Center" />
+                            <Ellipse x:Name="StatusDot" Width="14" Height="14" Fill="{StaticResource Teal}" VerticalAlignment="Center" />
                             <TextBlock x:Name="StatusText" Style="{StaticResource Body}" Margin="10,0,0,0" VerticalAlignment="Center" Text="Ready." />
                         </StackPanel>
                     </Border>

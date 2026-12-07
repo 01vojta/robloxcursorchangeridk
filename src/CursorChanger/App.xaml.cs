@@ -76,7 +76,7 @@ namespace RobloxCursorChanger
             InstallHelper.StopRunningCopies();
             if (restore)
             {
-                try { CursorApplier.RestoreDefaults(LauncherDetector.Detect().Where(t => t.IsAvailable)); } catch { }
+                try { CursorApplier.RestoreDefaults(LauncherDetector.Detect(AppSettings.Load().CustomLaunchers).Where(t => t.IsAvailable)); } catch { }
             }
             InstallHelper.SetRunAtLogin(false, "");
             InstallHelper.RemoveShortcuts();

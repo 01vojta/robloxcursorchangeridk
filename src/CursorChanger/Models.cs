@@ -53,8 +53,9 @@ namespace RobloxCursorChanger
         }
 
         public LaunchTarget Target { get; }
-        public string Name => Target.IsNative ? "Roblox (official)" : Target.Name;
+        public string Name => Target.IsNative ? "Roblox" : Target.Name;
         public bool IsAvailable => Target.IsAvailable;
+        public bool IsCustom => Target.IsCustom;
         public string Warning => Target.Warning;
         public bool HasWarning => !string.IsNullOrEmpty(Target.Warning);
 
@@ -65,7 +66,7 @@ namespace RobloxCursorChanger
             get
             {
                 if (!Target.IsAvailable)
-                    return Target.IsNative ? "Roblox Player isn't installed the normal way" : "No Roblox copy here yet";
+                    return Target.IsNative ? "Roblox Player isn't installed the normal way" : "No Roblox found in this folder";
                 if (Target.ModsDir != null) return "Uses its Modifications folder, so it survives updates";
                 return "Kept after updates by the helper";
             }
