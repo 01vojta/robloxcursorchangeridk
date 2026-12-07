@@ -78,6 +78,8 @@ namespace RobloxCursorChanger.Core
         public int Scale { get; set; } = 100;        // percent of the canvas the picture fills
         public bool KeepAfterUpdates { get; set; } = true;
         public bool CheckForUpdates { get; set; } = true;
+        /// <summary>Auto (follow Windows), Light or Dark.</summary>
+        public string ThemeMode { get; set; } = "Auto";
         public List<string> DisabledTargets { get; set; } = new List<string>();
         public List<string> CustomLaunchers { get; set; } = new List<string>();
         public Dictionary<string, string> Slots { get; set; } = new Dictionary<string, string>();
@@ -92,6 +94,7 @@ namespace RobloxCursorChanger.Core
             s.Slots = s.Slots ?? new Dictionary<string, string>();
             if (s.Size != 0 && s.Size != 32 && s.Size != 64 && s.Size != 128) s.Size = 64;
             s.Scale = Math.Max(10, Math.Min(100, s.Scale));
+            if (s.ThemeMode != "Light" && s.ThemeMode != "Dark") s.ThemeMode = "Auto";
             return s;
         }
 

@@ -9,6 +9,8 @@
   <ItemGroup>
     <Compile Include="..\Shared\*.cs" Link="Shared\%(Filename)%(Extension)" />
     <Page Include="..\Shared\Theme.xaml" Link="Theme.xaml" />
+    <Page Include="..\Shared\ColorsLight.xaml" Link="ColorsLight.xaml" />
+    <Page Include="..\Shared\ColorsDark.xaml" Link="ColorsDark.xaml" />
     <Resource Include="..\Shared\app.ico" Link="app.ico" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Web" />

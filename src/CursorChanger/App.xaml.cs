@@ -35,6 +35,14 @@ namespace RobloxCursorChanger
                 return;
             }
 
+            ThemeManager.Apply(AppSettings.Load().ThemeMode);
+            Microsoft.Win32.SystemEvents.UserPreferenceChanged += (s, ev) =>
+            {
+                // Follow Windows switching between light and dark while the app is open.
+                if (ev.Category == Microsoft.Win32.UserPreferenceCategory.General && AppSettings.Load().ThemeMode == ThemeManager.Auto)
+                    Dispatcher.BeginInvoke(new Action(() => { ThemeManager.Apply(ThemeManager.Auto); (MainWindow as MainWindow)?.SyncThemeControls(); }));
+            };
+
             var window = new MainWindow();
             MainWindow = window;
             window.Show();

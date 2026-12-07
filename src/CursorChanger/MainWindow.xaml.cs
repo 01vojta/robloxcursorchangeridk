@@ -56,6 +56,7 @@ namespace RobloxCursorChanger
             ScaleSlider.IsEnabled = _settings.Size != 0;
             KeepToggle.IsChecked = _settings.KeepAfterUpdates;
             UpdatesToggle.IsChecked = _settings.CheckForUpdates;
+            SyncThemeControls();
 
             _loading = false;
             RefreshPreviews();
@@ -77,10 +78,13 @@ namespace RobloxCursorChanger
 
         // ---------- status ----------
 
+        Tone _lastTone = Tone.Info;
+
         void SetStatus(string text, Tone tone = Tone.Info)
         {
+            _lastTone = tone;
             StatusText.Text = text;
-            StatusDot.Fill = (Brush)FindResource(tone == Tone.Ok ? "Teal" : tone == Tone.Error ? "Coral" : tone == Tone.Warn ? "Yellow" : "TealSoft");
+            StatusDot.Fill = (Brush)FindResource(tone == Tone.Ok ? "Lime" : tone == Tone.Error ? "Pink" : tone == Tone.Warn ? "Yellow" : "Cyan");
         }
 
         void SetBusy(bool busy)
@@ -499,6 +503,41 @@ namespace RobloxCursorChanger
             _settings.CheckForUpdates = UpdatesToggle.IsChecked == true;
             _settings.Save();
             if (_settings.CheckForUpdates) await CheckUpdatesAsync(manual: false);
+        }
+
+        // ---------- light / dark ----------
+
+        public void SyncThemeControls()
+        {
+            var pill = _settings.ThemeMode == ThemeManager.Dark ? ThemeDark : _settings.ThemeMode == ThemeManager.Light ? ThemeLight : ThemeAuto;
+            if (pill.IsChecked != true) pill.IsChecked = true;
+            ThemeGlyph.Text = ThemeManager.IsDark ? "☀" : "☾";
+            ThemeButton.ToolTip = ThemeManager.IsDark ? "Switch to light mode" : "Switch to dark mode";
+        }
+
+        void SetThemeMode(string mode)
+        {
+            _settings.ThemeMode = mode;
+            _settings.Save();
+            ThemeManager.Apply(mode);
+            SyncThemeControls();
+            RefreshTargetsVisuals();
+        }
+
+        void Theme_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_loading) return;
+            var mode = (string)((FrameworkElement)sender).Tag;
+            if (mode != _settings.ThemeMode) SetThemeMode(mode);
+        }
+
+        void ThemeQuick_Click(object sender, RoutedEventArgs e) =>
+            SetThemeMode(ThemeManager.IsDark ? ThemeManager.Light : ThemeManager.Dark);
+
+        void RefreshTargetsVisuals()
+        {
+            // The status dot colour is set from code, so repaint it with the new palette.
+            SetStatus(StatusText.Text, _lastTone);
         }
 
         // ---------- app updates ----------

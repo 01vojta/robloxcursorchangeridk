@@ -1,0 +1,53 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Dark palette. Every key here must exist in both palettes. -->
+    <SolidColorBrush x:Key="Bg" Color="#200E3B" />
+    <SolidColorBrush x:Key="Ink" Color="#FFF2FB" />
+    <SolidColorBrush x:Key="InkSoft" Color="#CBAEF0" />
+    <SolidColorBrush x:Key="Outline" Color="#0E0420" />
+    <SolidColorBrush x:Key="Shadow" Color="#0E0420" />
+    <SolidColorBrush x:Key="Sticker" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="Paper" Color="#3A1C66" />
+    <SolidColorBrush x:Key="PaperAlt" Color="#46247A" />
+    <SolidColorBrush x:Key="Pink" Color="#FF4FB0" />
+    <SolidColorBrush x:Key="PinkSoft" Color="#6A2A6E" />
+    <SolidColorBrush x:Key="Purple" Color="#A855FF" />
+    <SolidColorBrush x:Key="PurpleSoft" Color="#4D2C85" />
+    <SolidColorBrush x:Key="Yellow" Color="#FFD63A" />
+    <SolidColorBrush x:Key="YellowSoft" Color="#5C4C24" />
+    <SolidColorBrush x:Key="Cyan" Color="#3BCFFF" />
+    <SolidColorBrush x:Key="Lime" Color="#78E04A" />
+    <SolidColorBrush x:Key="Orange" Color="#FF9430" />
+    <SolidColorBrush x:Key="OnColor" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OnLight" Color="#1E0B33" />
+    <SolidColorBrush x:Key="Overlay" Color="#D90E0420" />
+    <SolidColorBrush x:Key="WarnText" Color="#FF8AC8" />
+    <SolidColorBrush x:Key="ListBg" Color="#2A1450" />
+    <SolidColorBrush x:Key="ListHover" Color="#5A2A72" />
+    <SolidColorBrush x:Key="ScrollThumb" Color="#CBAEF0" />
+    <!-- off / unavailable look: soft diagonal hatching -->
+    <LinearGradientBrush x:Key="Stripes" MappingMode="Absolute" SpreadMethod="Repeat" StartPoint="0,0" EndPoint="8,8">
+        <GradientStop Color="#3A1C66" Offset="0" />
+        <GradientStop Color="#3A1C66" Offset="0.5" />
+        <GradientStop Color="#4A2780" Offset="0.5" />
+        <GradientStop Color="#4A2780" Offset="1" />
+    </LinearGradientBrush>
+    <!-- behind cursor previews, so see-through pictures show -->
+    <DrawingBrush x:Key="Checker" TileMode="Tile" Viewport="0,0,14,14" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#4D2C85" Geometry="M0,0 H14 V14 H0 Z" />
+                <GeometryDrawing Brush="#3A1C66" Geometry="M0,0 H7 V7 H0 Z M7,7 H14 V14 H7 Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <!-- graph-paper background, like the doodle backdrops -->
+    <DrawingBrush x:Key="BgGrid" TileMode="Tile" Viewport="0,0,34,34" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="#200E3B" Geometry="M0,0 H34 V34 H0 Z" />
+                <GeometryDrawing Brush="#2C1650" Geometry="M0,0 H34 V2 H0 Z M0,0 H2 V34 H0 Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+</ResourceDictionary>

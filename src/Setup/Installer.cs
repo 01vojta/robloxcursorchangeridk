@@ -14,6 +14,7 @@ namespace RobloxCursorChanger.Setup
         protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
+            ThemeManager.ApplyDark(ThemeManager.SystemPrefersDark());
             var args = e.Args.Select(a => a.Trim().ToLowerInvariant()).ToList();
             bool update = args.Contains("/update");
             if (update || args.Contains("/silent"))
