@@ -4,8 +4,8 @@
     <SolidColorBrush x:Key="Bg" Color="#2A1820" />
     <SolidColorBrush x:Key="Ink" Color="#FFF0F3" />
     <SolidColorBrush x:Key="InkSoft" Color="#E9B3C1" />
-    <SolidColorBrush x:Key="Outline" Color="#120C0E" />
-    <SolidColorBrush x:Key="Shadow" Color="#120C0E" />
+    <SolidColorBrush x:Key="Outline" Color="#24141B" />
+    <SolidColorBrush x:Key="Shadow" Color="#24141B" />
     <SolidColorBrush x:Key="Sticker" Color="#E9B3C1" />
     <SolidColorBrush x:Key="Paper" Color="#4A2C38" />
     <SolidColorBrush x:Key="PaperAlt" Color="#412730" />
@@ -20,7 +20,7 @@
     <SolidColorBrush x:Key="Orange" Color="#B4354A" />
     <SolidColorBrush x:Key="OnColor" Color="#FFFFFF" />
     <SolidColorBrush x:Key="OnLight" Color="#2A1820" />
-    <SolidColorBrush x:Key="Overlay" Color="#D9120C0E" />
+    <SolidColorBrush x:Key="Overlay" Color="#D91E0E16" />
     <SolidColorBrush x:Key="WarnText" Color="#FF848E" />
     <SolidColorBrush x:Key="ListBg" Color="#2A1820" />
     <SolidColorBrush x:Key="ListHover" Color="#8E1F40" />
