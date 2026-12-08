@@ -509,7 +509,9 @@ namespace RobloxCursorChanger
 
         public void SyncThemeControls()
         {
-            var pill = _settings.ThemeMode == ThemeManager.Dark ? ThemeDark : _settings.ThemeMode == ThemeManager.Light ? ThemeLight : ThemeAuto;
+            var m = _settings.ThemeMode;
+            var pill = m == ThemeManager.Dark ? ThemeDark : m == ThemeManager.Light ? ThemeLight
+                     : m == ThemeManager.OneX ? Theme1x : m == ThemeManager.Sixer ? ThemeSixer : ThemeAuto;
             if (pill.IsChecked != true) pill.IsChecked = true;
             ThemeGlyph.Text = ThemeManager.IsDark ? "☀" : "☾";
             ThemeButton.ToolTip = ThemeManager.IsDark ? "Switch to light mode" : "Switch to dark mode";

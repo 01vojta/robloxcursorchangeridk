@@ -276,14 +276,16 @@
                         <ContentControl Style="{StaticResource Card}" Margin="0,16,0,0">
                             <StackPanel>
                                 <shared:BubbleText Text="OPTIONS" Colors="Lime" Size="19" HorizontalAlignment="Left" Margin="0,0,0,12" />
-                                <Grid Margin="0,0,0,14">
-                                    <TextBlock Text="Look" Style="{StaticResource Body}" FontWeight="Heavy" VerticalAlignment="Center" />
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <RadioButton x:Name="ThemeAuto" Style="{StaticResource Pill}" Content="Auto" Tag="Auto" GroupName="Theme" Checked="Theme_Checked" ToolTip="Follow Windows" />
-                                        <RadioButton x:Name="ThemeLight" Style="{StaticResource Pill}" Content="Light" Tag="Light" GroupName="Theme" Checked="Theme_Checked" />
-                                        <RadioButton x:Name="ThemeDark" Style="{StaticResource Pill}" Content="Dark" Tag="Dark" GroupName="Theme" Checked="Theme_Checked" Margin="0" />
-                                    </StackPanel>
-                                </Grid>
+                                <TextBlock Text="Look" Style="{StaticResource Body}" FontWeight="Heavy" Margin="0,0,0,6" />
+                                <WrapPanel Margin="0,0,0,14">
+                                    <RadioButton x:Name="ThemeAuto" Style="{StaticResource Pill}" Content="Auto" Tag="Auto" GroupName="Theme" Checked="Theme_Checked" ToolTip="Follow Windows" Margin="0,0,6,6" />
+                                    <RadioButton x:Name="ThemeLight" Style="{StaticResource Pill}" Content="Light" Tag="Light" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6" />
+                                    <RadioButton x:Name="ThemeDark" Style="{StaticResource Pill}" Content="Dark" Tag="Dark" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6" />
+                                    <RadioButton x:Name="Theme1x" Style="{StaticResource Pill}" Content="1x1x1x1" Tag="1x1x1x1" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6"
+                                                 ToolTip="Black, neon green and red" />
+                                    <RadioButton x:Name="ThemeSixer" Style="{StaticResource Pill}" Content="Sixer" Tag="Sixer" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6"
+                                                 ToolTip="Maroon, crimson and pale pink" />
+                                </WrapPanel>
                                 <CheckBox x:Name="KeepToggle" Style="{StaticResource Toggle}" Checked="KeepToggle_Changed" Unchecked="KeepToggle_Changed">
                                     <StackPanel>
                                         <TextBlock Text="Keep cursors after Roblox updates" Style="{StaticResource Body}" FontWeight="Heavy" />
