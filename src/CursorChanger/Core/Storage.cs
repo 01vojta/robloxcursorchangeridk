@@ -80,6 +80,7 @@ namespace RobloxCursorChanger.Core
         public bool CheckForUpdates { get; set; } = true;
         /// <summary>Auto (follow Windows), Light, Dark, 1x1x1x1 or Sixer.</summary>
         public string ThemeMode { get; set; } = "Auto";
+        public bool CharacterStyle { get; set; } = true;
         public List<string> DisabledTargets { get; set; } = new List<string>();
         public List<string> CustomLaunchers { get; set; } = new List<string>();
         public Dictionary<string, string> Slots { get; set; } = new Dictionary<string, string>();

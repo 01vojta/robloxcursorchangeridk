@@ -35,7 +35,9 @@ namespace RobloxCursorChanger
                 return;
             }
 
-            ThemeManager.Apply(AppSettings.Load().ThemeMode);
+            var look = AppSettings.Load();
+            ThemeManager.CharacterStyle = look.CharacterStyle;
+            ThemeManager.Apply(look.ThemeMode);
             Microsoft.Win32.SystemEvents.UserPreferenceChanged += (s, ev) =>
             {
                 // Follow Windows switching between light and dark while the app is open.

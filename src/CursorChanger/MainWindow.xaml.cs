@@ -56,6 +56,7 @@ namespace RobloxCursorChanger
             ScaleSlider.IsEnabled = _settings.Size != 0;
             KeepToggle.IsChecked = _settings.KeepAfterUpdates;
             UpdatesToggle.IsChecked = _settings.CheckForUpdates;
+            StyleToggle.IsChecked = _settings.CharacterStyle;
             SyncThemeControls();
 
             _loading = false;
@@ -503,6 +504,17 @@ namespace RobloxCursorChanger
             _settings.CheckForUpdates = UpdatesToggle.IsChecked == true;
             _settings.Save();
             if (_settings.CheckForUpdates) await CheckUpdatesAsync(manual: false);
+        }
+
+        void StyleToggle_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_loading) return;
+            _settings.CharacterStyle = StyleToggle.IsChecked == true;
+            _settings.Save();
+            ThemeManager.CharacterStyle = _settings.CharacterStyle;
+            ThemeManager.Apply(_settings.ThemeMode);
+            SyncThemeControls();
+            RefreshTargetsVisuals();
         }
 
         // ---------- light / dark ----------

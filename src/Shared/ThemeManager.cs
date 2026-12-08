@@ -16,6 +16,9 @@ namespace RobloxCursorChanger.Shared
 
         public static bool IsDark { get; private set; }
 
+        /// <summary>When false, the character themes keep only their colours and use the normal look.</summary>
+        public static bool CharacterStyle { get; set; } = true;
+
         /// <summary>Raised after the palette changes, for things drawn in code (like <see cref="BubbleText"/>).</summary>
         public static event EventHandler Changed;
 
@@ -44,7 +47,7 @@ namespace RobloxCursorChanger.Shared
         }
 
         /// <summary>Style file for a theme: the character themes change the shapes too, not only the colours.</summary>
-        public static string SkinFor(string mode) => mode == OneX ? "Skin1x1x1x1" : mode == Sixer ? "SkinSixer" : "Theme";
+        public static string SkinFor(string mode) => !CharacterStyle ? "Theme" : mode == OneX ? "Skin1x1x1x1" : mode == Sixer ? "SkinSixer" : "Theme";
 
         public static void Apply(string mode) => ApplyPalette(PaletteFor(mode), SkinFor(mode));
 

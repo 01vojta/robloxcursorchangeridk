@@ -278,6 +278,12 @@
                                     <RadioButton x:Name="ThemeSixer" Style="{DynamicResource Pill}" Content="Sixer" Tag="Sixer" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6"
                                                  ToolTip="Maroon, crimson and pale pink" />
                                 </WrapPanel>
+                                <CheckBox x:Name="StyleToggle" Style="{DynamicResource Toggle}" Margin="0,0,0,12" Checked="StyleToggle_Changed" Unchecked="StyleToggle_Changed">
+                                    <StackPanel>
+                                        <TextBlock Text="Character theme style" Style="{DynamicResource Body}" FontWeight="Heavy" />
+                                        <TextBlock Text="Special buttons, code rain and hearts for 1x1x1x1 and Sixer. Off keeps just their colours." Style="{DynamicResource Muted}" />
+                                    </StackPanel>
+                                </CheckBox>
                                 <CheckBox x:Name="KeepToggle" Style="{DynamicResource Toggle}" Checked="KeepToggle_Changed" Unchecked="KeepToggle_Changed">
                                     <StackPanel>
                                         <TextBlock Text="Keep cursors after Roblox updates" Style="{DynamicResource Body}" FontWeight="Heavy" />
