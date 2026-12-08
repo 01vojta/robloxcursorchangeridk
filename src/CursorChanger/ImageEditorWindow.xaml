@@ -53,7 +53,7 @@
                             </Canvas>
                         </Border>
                         <TextBlock Style="{DynamicResource Muted}" Margin="2,10,0,0" TextWrapping="Wrap" MaxWidth="484" HorizontalAlignment="Left"
-                                   Text="Drag to move. Scroll to resize. Arrow keys nudge (hold Shift for bigger steps). The pink cross is where the mouse points." />
+                                   Text="Drag to move. Scroll to resize. Arrow keys nudge (hold Shift for bigger steps). The cross in the middle is where the mouse points." />
                     </StackPanel>
                 </ContentControl>
 
