@@ -47,6 +47,7 @@ namespace RobloxCursorChanger
                 _slots.Add(model);
             }
             SlotsList.ItemsSource = _slots;
+            TryList.ItemsSource = _slots;
             TargetsList.ItemsSource = _targets;
 
             VersionText.Text = "v" + AppInfo.VersionText;

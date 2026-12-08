@@ -41,7 +41,32 @@ namespace RobloxCursorChanger
         public string SourceLabel => HasImage ? System.IO.Path.GetFileName(_sourcePath) : "Roblox default";
 
         ImageSource _preview;
-        public ImageSource Preview { get => _preview; set => Set(ref _preview, value); }
+        public ImageSource Preview
+        {
+            get => _preview;
+            set { if (Set(ref _preview, value)) UpdateHoverCursor(); }
+        }
+
+        System.Windows.Input.Cursor _hoverCursor;
+        /// <summary>The picture as a real cursor at its final pixel size, for the "Try it" area. Null = Roblox's default.</summary>
+        public System.Windows.Input.Cursor HoverCursor { get => _hoverCursor; private set => Set(ref _hoverCursor, value); }
+
+        public string HoverSize => _preview is System.Windows.Media.Imaging.BitmapSource b
+            ? $"{System.Math.Min(b.PixelWidth, CursorFactory.MaxSide)} × {System.Math.Min(b.PixelHeight, CursorFactory.MaxSide)} px"
+            : "Roblox default";
+
+        void UpdateHoverCursor()
+        {
+            var old = _hoverCursor;
+            System.Windows.Input.Cursor next = null;
+            if (_preview is System.Windows.Media.Imaging.BitmapSource b)
+            {
+                try { next = CursorFactory.FromBitmap(b); } catch { next = null; }
+            }
+            HoverCursor = next;
+            Raise(nameof(HoverSize));
+            old?.Dispose();
+        }
     }
 
     public sealed class TargetModel : Observable
