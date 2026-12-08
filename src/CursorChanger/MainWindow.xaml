@@ -22,14 +22,20 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
-                        <Border Width="76" Height="76" CornerRadius="12" Background="{DynamicResource Checker}"
-                                BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" ClipToBounds="True">
-                            <Grid>
-                                <Image Source="{Binding Preview}" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
-                                <TextBlock Text="default" Style="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                           x:Name="DefaultText" />
-                            </Grid>
-                        </Border>
+                        <Grid>
+                            <Border Width="76" Height="76" CornerRadius="12" Background="{DynamicResource Checker}"
+                                    BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" ClipToBounds="True"
+                                    Cursor="Hand" MouseLeftButtonUp="SlotEdit_Click" ToolTip="Click to edit the picture">
+                                <Grid>
+                                    <Image Source="{Binding Preview}" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
+                                    <TextBlock Text="default" Style="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               x:Name="DefaultText" />
+                                </Grid>
+                            </Border>
+                            <Button Content="Edit" Style="{DynamicResource SmallPinkButton}" Click="SlotEdit_Click" Padding="8,2" FontSize="10.5"
+                                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-12"
+                                    Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}" ToolTip="Edit: centre, move or resize the picture" />
+                        </Grid>
                         <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
                             <TextBlock Text="{Binding DisplayName, Converter={StaticResource Upper}}" Style="{DynamicResource H2}" />
                             <TextBlock Text="{Binding Hint}" Style="{DynamicResource Muted}" Margin="0,1,0,0" />

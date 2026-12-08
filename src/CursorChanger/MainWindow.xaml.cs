@@ -171,6 +171,24 @@ namespace RobloxCursorChanger
 
         void SlotId_Click(object sender, RoutedEventArgs e) => OpenIdPopup(SlotOf(sender));
 
+        void SlotEdit_Click(object sender, RoutedEventArgs e)
+        {
+            var slot = SlotOf(sender);
+            if (slot == null || !slot.HasImage) return;
+            ImageEditorWindow editor;
+            try { editor = new ImageEditorWindow(slot.SourcePath, slot.DisplayName) { Owner = this }; }
+            catch
+            {
+                SetStatus($"Couldn't open {Path.GetFileName(slot.SourcePath)} for editing.", Tone.Error);
+                return;
+            }
+            if (editor.ShowDialog() == true && editor.SavedPath != null)
+            {
+                SetSlot(slot, editor.SavedPath);
+                SetStatus($"{slot.DisplayName} updated. Press Apply cursors when you're ready.", Tone.Ok);
+            }
+        }
+
         void Slot_DragOver(object sender, DragEventArgs e)
         {
             e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;

@@ -54,6 +54,29 @@ namespace RobloxCursorChanger.Core
             return rtb;
         }
 
+        /// <summary>The smallest rectangle holding every pixel that isn't (almost) fully transparent.</summary>
+        public static Int32Rect VisibleBounds(BitmapSource src, byte minAlpha = 12)
+        {
+            var bgra = src.Format == PixelFormats.Bgra32 || src.Format == PixelFormats.Pbgra32 ? src : new FormatConvertedBitmap(src, PixelFormats.Bgra32, null, 0);
+            int w = bgra.PixelWidth, h = bgra.PixelHeight, stride = w * 4;
+            var px = new byte[stride * h];
+            bgra.CopyPixels(px, stride, 0);
+            int minX = w, minY = h, maxX = -1, maxY = -1;
+            for (int y = 0; y < h; y++)
+            {
+                int row = y * stride;
+                for (int x = 0; x < w; x++)
+                {
+                    if (px[row + x * 4 + 3] < minAlpha) continue;
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+            return maxX < 0 ? new Int32Rect(0, 0, w, h) : new Int32Rect(minX, minY, maxX - minX + 1, maxY - minY + 1);
+        }
+
         public static byte[] EncodePng(BitmapSource src)
         {
             var enc = new PngBitmapEncoder();
