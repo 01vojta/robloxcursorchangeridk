@@ -43,19 +43,33 @@ namespace RobloxCursorChanger.Shared
             }
         }
 
-        public static void Apply(string mode) => ApplyPalette(PaletteFor(mode));
+        /// <summary>Style file for a theme: the character themes change the shapes too, not only the colours.</summary>
+        public static string SkinFor(string mode) => mode == OneX ? "Skin1x1x1x1" : mode == Sixer ? "SkinSixer" : "Theme";
 
-        public static void ApplyDark(bool dark) => ApplyPalette(dark ? "ColorsDark" : "ColorsLight");
+        public static void Apply(string mode) => ApplyPalette(PaletteFor(mode), SkinFor(mode));
 
-        static void ApplyPalette(string file)
+        public static void ApplyDark(bool dark) => ApplyPalette(dark ? "ColorsDark" : "ColorsLight", "Theme");
+
+        static string _skin = "Theme";
+
+        static ResourceDictionary Load(string file) => new ResourceDictionary
+        {
+            Source = new Uri($"pack://application:,,,/{typeof(ThemeManager).Assembly.GetName().Name};component/{file}.xaml", UriKind.Absolute),
+        };
+
+        static void ApplyPalette(string file, string skin)
         {
             var dicts = Application.Current.Resources.MergedDictionaries;
-            var palette = new ResourceDictionary
-            {
-                Source = new Uri($"pack://application:,,,/{typeof(ThemeManager).Assembly.GetName().Name};component/{file}.xaml", UriKind.Absolute),
-            };
+            var palette = Load(file);
             if (dicts.Count > 0) dicts[0] = palette;
             else dicts.Insert(0, palette);
+            // Swap the style file only when it changes (the windows use DynamicResource for styles).
+            if (skin != _skin || dicts.Count < 2)
+            {
+                var styles = Load(skin);
+                if (dicts.Count > 1) dicts[1] = styles; else dicts.Add(styles);
+                _skin = skin;
+            }
             IsDark = file != "ColorsLight";
             Changed?.Invoke(null, EventArgs.Empty);
         }

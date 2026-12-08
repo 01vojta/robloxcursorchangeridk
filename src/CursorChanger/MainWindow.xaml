@@ -5,7 +5,7 @@
         Title="Roblox Cursor Changer" Icon="app.ico"
         Width="1060" Height="760" MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
-        Background="{DynamicResource Bg}" FontFamily="{StaticResource UiFont}"
+        Background="{DynamicResource Bg}" FontFamily="{DynamicResource UiFont}"
         UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="64" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False" />
@@ -16,8 +16,7 @@
 
         <DataTemplate x:Key="SlotTemplate">
             <Grid Margin="0,0,14,14" AllowDrop="True" Drop="Slot_Drop" DragOver="Slot_DragOver">
-                <Border Margin="4,4,0,0" CornerRadius="16" Background="{DynamicResource Shadow}" />
-                <Border Margin="0,0,4,4" CornerRadius="16" Background="{DynamicResource PaperAlt}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" Padding="12">
+                <ContentControl Style="{DynamicResource Panel}">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -27,23 +26,23 @@
                                 BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" ClipToBounds="True">
                             <Grid>
                                 <Image Source="{Binding Preview}" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
-                                <TextBlock Text="default" Style="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                <TextBlock Text="default" Style="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"
                                            x:Name="DefaultText" />
                             </Grid>
                         </Border>
                         <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding DisplayName, Converter={StaticResource Upper}}" Style="{StaticResource H2}" />
-                            <TextBlock Text="{Binding Hint}" Style="{StaticResource Muted}" Margin="0,1,0,0" />
-                            <TextBlock Text="{Binding SourceLabel}" Style="{StaticResource Body}" FontSize="12" Margin="0,6,0,8"
+                            <TextBlock Text="{Binding DisplayName, Converter={StaticResource Upper}}" Style="{DynamicResource H2}" />
+                            <TextBlock Text="{Binding Hint}" Style="{DynamicResource Muted}" Margin="0,1,0,0" />
+                            <TextBlock Text="{Binding SourceLabel}" Style="{DynamicResource Body}" FontSize="12" Margin="0,6,0,8"
                                        TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding SourcePath}" />
                             <WrapPanel>
-                                <Button Content="File" Style="{StaticResource SmallCyanButton}" Click="SlotFile_Click" Padding="9,4" Margin="0,0,6,0" ToolTip="Pick a picture from your PC" />
-                                <Button Content="Roblox ID" Style="{StaticResource SmallYellowButton}" Click="SlotId_Click" Padding="9,4" ToolTip="Download a decal or image from Roblox" />
+                                <Button Content="File" Style="{DynamicResource SmallCyanButton}" Click="SlotFile_Click" Padding="9,4" Margin="0,0,6,0" ToolTip="Pick a picture from your PC" />
+                                <Button Content="Roblox ID" Style="{DynamicResource SmallYellowButton}" Click="SlotId_Click" Padding="9,4" ToolTip="Download a decal or image from Roblox" />
                             </WrapPanel>
                         </StackPanel>
                     </Grid>
-                </Border>
-                <Button Content="✕" Style="{StaticResource SmallButton}" Click="SlotClear_Click" Padding="7,2" HorizontalAlignment="Right" VerticalAlignment="Top"
+                </ContentControl>
+                <Button Content="✕" Style="{DynamicResource SmallButton}" Click="SlotClear_Click" Padding="7,2" HorizontalAlignment="Right" VerticalAlignment="Top"
                         Margin="0,8,12,0" IsEnabled="{Binding HasImage}" ToolTip="Back to Roblox's default" />
             </Grid>
             <DataTemplate.Triggers>
@@ -63,18 +62,18 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <CheckBox Style="{StaticResource Toggle}" IsChecked="{Binding IsEnabled}" IsEnabled="{Binding IsAvailable}" VerticalAlignment="Top" Margin="0,2,0,0" />
+                <CheckBox Style="{DynamicResource Toggle}" IsChecked="{Binding IsEnabled}" IsEnabled="{Binding IsAvailable}" VerticalAlignment="Top" Margin="0,2,0,0" />
                 <StackPanel Grid.Column="1" Margin="10,0,8,0">
-                    <TextBlock Text="{Binding Name, Converter={StaticResource Upper}}" Style="{StaticResource H2}" FontSize="13.5" TextWrapping="Wrap" />
-                    <TextBlock Text="{Binding Detail}" Style="{StaticResource Muted}" />
-                    <TextBlock Text="{Binding Warning}" Style="{StaticResource Body}" FontSize="12" Foreground="{DynamicResource WarnText}" Margin="0,2,0,0"
+                    <TextBlock Text="{Binding Name, Converter={StaticResource Upper}}" Style="{DynamicResource H2}" FontSize="13.5" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding Detail}" Style="{DynamicResource Muted}" />
+                    <TextBlock Text="{Binding Warning}" Style="{DynamicResource Body}" FontSize="12" Foreground="{DynamicResource WarnText}" Margin="0,2,0,0"
                                Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}" />
                 </StackPanel>
                 <StackPanel Grid.Column="2" VerticalAlignment="Top" Margin="0,3,0,0">
-                    <Border x:Name="Chip" Style="{StaticResource Chip}" Background="{DynamicResource Lime}">
-                        <TextBlock x:Name="ChipText" Text="{Binding Status, Converter={StaticResource Upper}}" FontFamily="{StaticResource HeadFont}" FontSize="10.5" FontWeight="Black" Foreground="{DynamicResource OnLight}" />
+                    <Border x:Name="Chip" Style="{DynamicResource Chip}" Background="{DynamicResource Lime}">
+                        <TextBlock x:Name="ChipText" Text="{Binding Status, Converter={StaticResource Upper}}" FontFamily="{DynamicResource HeadFont}" FontSize="10.5" FontWeight="Black" Foreground="{DynamicResource OnLight}" />
                     </Border>
-                    <Button Content="Remove" Style="{StaticResource SmallPinkButton}" FontSize="10.5" Padding="8,3" Margin="0,8,0,0" HorizontalAlignment="Right"
+                    <Button Content="Remove" Style="{DynamicResource SmallPinkButton}" FontSize="10.5" Padding="8,3" Margin="0,8,0,0" HorizontalAlignment="Right"
                             Click="RemoveLauncher_Click" ToolTip="Stop using this folder" Visibility="{Binding IsCustom, Converter={StaticResource BoolToVis}}" />
                 </StackPanel>
             </Grid>
@@ -111,14 +110,7 @@
     </Window.Resources>
 
     <Grid>
-        <Rectangle Fill="{DynamicResource BgGrid}" IsHitTestVisible="False" />
-        <Canvas IsHitTestVisible="False">
-            <Path Style="{StaticResource Deco}" Data="{StaticResource Sparkle}" Fill="{DynamicResource Yellow}" Width="30" Height="30" Canvas.Left="440" Canvas.Top="8" />
-            <Path Style="{StaticResource Deco}" Data="{StaticResource Sparkle}" Fill="{DynamicResource Cyan}" Width="16" Height="16" Canvas.Left="478" Canvas.Top="36" />
-            <Path Style="{StaticResource Deco}" Data="{StaticResource Star}" Fill="{DynamicResource Pink}" Width="22" Height="22" Canvas.Left="6" Canvas.Top="300" />
-            <Path Style="{StaticResource Deco}" Data="{StaticResource Star}" Fill="{DynamicResource Purple}" Width="16" Height="16" Canvas.Left="2" Canvas.Top="560" />
-            <Path Style="{StaticResource Deco}" Data="{StaticResource Sparkle}" Fill="{DynamicResource Lime}" Width="18" Height="18" Canvas.Left="690" Canvas.Top="20" />
-        </Canvas>
+        <ContentControl Style="{DynamicResource Backdrop}" />
         <Grid Margin="22,0,22,18">
             <Grid.RowDefinitions>
                 <RowDefinition Height="64" />
@@ -142,27 +134,27 @@
                         </Border>
                     </Grid>
                     <shared:BubbleText Text="CURSOR CHANGER" Size="25" Margin="6,0,0,0" VerticalAlignment="Center" />
-                    <TextBlock Text="for Roblox!" Style="{StaticResource Body}" FontSize="14" Foreground="{DynamicResource InkSoft}" Margin="2,8,0,0" VerticalAlignment="Center" />
-                    <Border Style="{StaticResource Chip}" Background="{DynamicResource Cyan}" Margin="12,2,0,0" RenderTransformOrigin="0.5,0.5">
+                    <TextBlock Text="for Roblox!" Style="{DynamicResource Body}" FontSize="14" Foreground="{DynamicResource InkSoft}" Margin="2,8,0,0" VerticalAlignment="Center" />
+                    <Border Style="{DynamicResource Chip}" Background="{DynamicResource Cyan}" Margin="12,2,0,0" RenderTransformOrigin="0.5,0.5">
                         <Border.RenderTransform>
                             <RotateTransform Angle="4" />
                         </Border.RenderTransform>
-                        <TextBlock x:Name="VersionText" Text="v2.0.0" FontFamily="{StaticResource HeadFont}" FontSize="11.5" FontWeight="Black" Foreground="{DynamicResource OnLight}" />
+                        <TextBlock x:Name="VersionText" Text="v2.0.0" FontFamily="{DynamicResource HeadFont}" FontSize="11.5" FontWeight="Black" Foreground="{DynamicResource OnLight}" />
                     </Border>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button x:Name="UpdateButton" Style="{StaticResource OrangeButton}" FontSize="12" Padding="11,5" Content="Update ready" Visibility="Collapsed"
+                    <Button x:Name="UpdateButton" Style="{DynamicResource OrangeButton}" FontSize="12" Padding="11,5" Content="Update ready" Visibility="Collapsed"
                             Click="Update_Click" Margin="0,0,12,0" WindowChrome.IsHitTestVisibleInChrome="True" />
-                    <Button Style="{StaticResource SmallYellowButton}" Content="Check for updates" Click="CheckUpdates_Click" Margin="0,0,12,0"
+                    <Button Style="{DynamicResource SmallYellowButton}" Content="Check for updates" Click="CheckUpdates_Click" Margin="0,0,12,0"
                             WindowChrome.IsHitTestVisibleInChrome="True" x:Name="CheckUpdatesButton" />
-                    <Button x:Name="ThemeButton" Style="{StaticResource TitleButton}" Click="ThemeQuick_Click" Background="{DynamicResource Purple}" Margin="0,0,8,0"
+                    <Button x:Name="ThemeButton" Style="{DynamicResource TitleButton}" Click="ThemeQuick_Click" Background="{DynamicResource Purple}" Margin="0,0,8,0"
                             WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Switch light / dark">
                         <TextBlock x:Name="ThemeGlyph" Text="☾" FontFamily="Segoe UI Symbol" FontSize="17" FontWeight="Bold" Foreground="White" Margin="0,-2,0,0" />
                     </Button>
-                    <Button Style="{StaticResource TitleButton}" Click="Minimize_Click" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Minimize">
+                    <Button Style="{DynamicResource TitleButton}" Click="Minimize_Click" Margin="0,0,8,0" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Minimize">
                         <Rectangle Width="13" Height="3.5" Fill="{DynamicResource OnLight}" RadiusX="1.5" RadiusY="1.5" />
                     </Button>
-                    <Button Style="{StaticResource TitleButton}" Click="Close_Click" Background="{DynamicResource Pink}" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close">
+                    <Button Style="{DynamicResource TitleButton}" Click="Close_Click" Background="{DynamicResource Pink}" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close">
                         <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="White" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                     </Button>
                 </StackPanel>
@@ -179,10 +171,10 @@
 
                     <!-- Left: the four cursors -->
                     <StackPanel Grid.Column="0">
-                        <ContentControl Style="{StaticResource Card}">
+                        <ContentControl Style="{DynamicResource Card}">
                             <StackPanel>
                                 <shared:BubbleText Text="YOUR CURSORS" Colors="Pink" Size="22" HorizontalAlignment="Left" />
-                                <TextBlock Style="{StaticResource Muted}" Margin="0,2,0,14"
+                                <TextBlock Style="{DynamicResource Muted}" Margin="0,2,0,14"
                                            Text="Pick a picture or a Roblox decal ID for each one. Drop a picture onto a card works too. Empty ones keep Roblox's look." />
                                 <ItemsControl x:Name="SlotsList" ItemTemplate="{StaticResource SlotTemplate}" Margin="0,0,-14,-14">
                                     <ItemsControl.ItemsPanel>
@@ -192,27 +184,27 @@
                                     </ItemsControl.ItemsPanel>
                                 </ItemsControl>
                                 <Grid Margin="0,16,0,0">
-                                    <TextBlock Text="One picture for all four:" Style="{StaticResource Body}" VerticalAlignment="Center" />
+                                    <TextBlock Text="One picture for all four:" Style="{DynamicResource Body}" VerticalAlignment="Center" />
                                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                        <Button Content="File to all" Style="{StaticResource SmallButton}" Click="FileToAll_Click" Margin="0,0,8,0" />
-                                        <Button Content="Roblox ID to all" Style="{StaticResource SmallYellowButton}" Click="IdToAll_Click" Margin="0,0,8,0" />
-                                        <Button Content="Clear all" Style="{StaticResource SmallButton}" Click="ClearAll_Click" />
+                                        <Button Content="File to all" Style="{DynamicResource SmallButton}" Click="FileToAll_Click" Margin="0,0,8,0" />
+                                        <Button Content="Roblox ID to all" Style="{DynamicResource SmallYellowButton}" Click="IdToAll_Click" Margin="0,0,8,0" />
+                                        <Button Content="Clear all" Style="{DynamicResource SmallButton}" Click="ClearAll_Click" />
                                     </StackPanel>
                                 </Grid>
                             </StackPanel>
                         </ContentControl>
 
-                        <ContentControl Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <ContentControl Style="{DynamicResource Card}" Margin="0,16,0,0">
                             <StackPanel>
                                 <Grid>
                                     <shared:BubbleText Text="SIZE" Colors="Cyan" Size="19" HorizontalAlignment="Left" />
-                                    <TextBlock Text="64 is the size Roblox uses" Style="{StaticResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                    <TextBlock Text="64 is the size Roblox uses" Style="{DynamicResource Muted}" HorizontalAlignment="Right" VerticalAlignment="Center" />
                                 </Grid>
                                 <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-                                    <RadioButton x:Name="Size32" Style="{StaticResource Pill}" Content="32" Tag="32" GroupName="Size" Checked="Size_Checked" />
-                                    <RadioButton x:Name="Size64" Style="{StaticResource Pill}" Content="64 ★" Tag="64" GroupName="Size" Checked="Size_Checked" />
-                                    <RadioButton x:Name="Size128" Style="{StaticResource Pill}" Content="128" Tag="128" GroupName="Size" Checked="Size_Checked" />
-                                    <RadioButton x:Name="SizeOriginal" Style="{StaticResource Pill}" Content="Original" Tag="0" GroupName="Size" Checked="Size_Checked" />
+                                    <RadioButton x:Name="Size32" Style="{DynamicResource Pill}" Content="32" Tag="32" GroupName="Size" Checked="Size_Checked" />
+                                    <RadioButton x:Name="Size64" Style="{DynamicResource Pill}" Content="64 ★" Tag="64" GroupName="Size" Checked="Size_Checked" />
+                                    <RadioButton x:Name="Size128" Style="{DynamicResource Pill}" Content="128" Tag="128" GroupName="Size" Checked="Size_Checked" />
+                                    <RadioButton x:Name="SizeOriginal" Style="{DynamicResource Pill}" Content="Original" Tag="0" GroupName="Size" Checked="Size_Checked" />
                                 </StackPanel>
                                 <Grid Margin="0,14,0,0">
                                     <Grid.ColumnDefinitions>
@@ -220,10 +212,10 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="56" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="Picture size" Style="{StaticResource Body}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,14,0" />
-                                    <Slider x:Name="ScaleSlider" Grid.Column="1" Style="{StaticResource ChunkySlider}" Minimum="10" Maximum="100"
+                                    <TextBlock Text="Picture size" Style="{DynamicResource Body}" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,14,0" />
+                                    <Slider x:Name="ScaleSlider" Grid.Column="1" Style="{DynamicResource ChunkySlider}" Minimum="10" Maximum="100"
                                             SmallChange="5" LargeChange="10" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="Scale_Changed" />
-                                    <TextBlock x:Name="ScaleText" Grid.Column="2" Text="100%" Style="{StaticResource Body}" FontWeight="Heavy" TextAlignment="Right" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="ScaleText" Grid.Column="2" Text="100%" Style="{DynamicResource Body}" FontWeight="Heavy" TextAlignment="Right" VerticalAlignment="Center" />
                                 </Grid>
                             </StackPanel>
                         </ContentControl>
@@ -231,71 +223,71 @@
 
                     <!-- Right: where, presets, options -->
                     <StackPanel Grid.Column="2">
-                        <ContentControl Style="{StaticResource Card}">
+                        <ContentControl Style="{DynamicResource Card}">
                             <StackPanel>
                                 <Grid Margin="0,0,0,12">
                                     <shared:BubbleText Text="WHERE TO APPLY" Colors="Purple" Size="19" HorizontalAlignment="Left" VerticalAlignment="Center" />
-                                    <Button Content="Rescan" Style="{StaticResource SmallTealButton}" HorizontalAlignment="Right" Click="Rescan_Click" />
+                                    <Button Content="Rescan" Style="{DynamicResource SmallTealButton}" HorizontalAlignment="Right" Click="Rescan_Click" />
                                 </Grid>
                                 <ItemsControl x:Name="TargetsList" ItemTemplate="{StaticResource TargetTemplate}" />
                                 <Grid Margin="0,4,0,0">
-                                    <TextBlock Text="Not listed?" Style="{StaticResource Muted}" VerticalAlignment="Center" />
-                                    <Button Content="Add launcher folder" Style="{StaticResource SmallYellowButton}" HorizontalAlignment="Right" Click="AddLauncher_Click"
+                                    <TextBlock Text="Not listed?" Style="{DynamicResource Muted}" VerticalAlignment="Center" />
+                                    <Button Content="Add launcher folder" Style="{DynamicResource SmallYellowButton}" HorizontalAlignment="Right" Click="AddLauncher_Click"
                                             ToolTip="Pick the launcher's folder, its Versions folder, or a Roblox version folder" />
                                 </Grid>
-                                <TextBlock x:Name="NoTargetsText" Style="{StaticResource Muted}" Visibility="Collapsed"
+                                <TextBlock x:Name="NoTargetsText" Style="{DynamicResource Muted}" Visibility="Collapsed"
                                            Text="No Roblox found. Install Roblox or open your launcher once, then press Rescan." />
                             </StackPanel>
                         </ContentControl>
 
-                        <ContentControl Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <ContentControl Style="{DynamicResource Card}" Margin="0,16,0,0">
                             <StackPanel>
                                 <Grid Margin="0,0,0,10">
                                     <shared:BubbleText Text="PRESETS" Colors="Orange" Size="19" HorizontalAlignment="Left" VerticalAlignment="Center" />
-                                    <Button Content="Open folder" Style="{StaticResource SmallTealButton}" HorizontalAlignment="Right" Click="OpenPresets_Click" />
+                                    <Button Content="Open folder" Style="{DynamicResource SmallTealButton}" HorizontalAlignment="Right" Click="OpenPresets_Click" />
                                 </Grid>
-                                <Border CornerRadius="14" Background="{DynamicResource ListBg}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" Padding="8,8,6,4" Height="124">
+                                <Border Style="{DynamicResource Well}" Padding="8,8,6,4" Height="124">
                                     <Grid>
                                         <ListBox x:Name="PresetList" Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource PresetItem}"
                                                  SelectionChanged="PresetList_SelectionChanged" MouseDoubleClick="PresetList_DoubleClick"
-                                                 FontFamily="{StaticResource HeadFont}" FontWeight="Black" FontSize="13.5" Foreground="{DynamicResource Ink}"
+                                                 FontFamily="{DynamicResource HeadFont}" FontWeight="Black" FontSize="13.5" Foreground="{DynamicResource Ink}"
                                                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
-                                        <TextBlock x:Name="NoPresetsText" Style="{StaticResource Body}" Foreground="{DynamicResource InkSoft}" Text="No presets yet. Type a name and press Save."
+                                        <TextBlock x:Name="NoPresetsText" Style="{DynamicResource Body}" Foreground="{DynamicResource InkSoft}" Text="No presets yet. Type a name and press Save."
                                                    HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Margin="10" />
                                     </Grid>
                                 </Border>
-                                <TextBox x:Name="PresetName" Style="{StaticResource Field}" Margin="0,10,0,0" MaxLength="40" ToolTip="Preset name" />
+                                <TextBox x:Name="PresetName" Style="{DynamicResource Field}" Margin="0,10,0,0" MaxLength="40" ToolTip="Preset name" />
                                 <UniformGrid Columns="3" Margin="0,10,0,0">
-                                    <Button Content="Save" Style="{StaticResource SmallYellowButton}" Click="PresetSave_Click" Margin="0,0,6,0" />
-                                    <Button Content="Load" Style="{StaticResource SmallCyanButton}" Click="PresetLoad_Click" Margin="3,0,3,0" />
-                                    <Button Content="Delete" Style="{StaticResource SmallPinkButton}" Click="PresetDelete_Click" Margin="6,0,0,0" />
+                                    <Button Content="Save" Style="{DynamicResource SmallYellowButton}" Click="PresetSave_Click" Margin="0,0,6,0" />
+                                    <Button Content="Load" Style="{DynamicResource SmallCyanButton}" Click="PresetLoad_Click" Margin="3,0,3,0" />
+                                    <Button Content="Delete" Style="{DynamicResource SmallPinkButton}" Click="PresetDelete_Click" Margin="6,0,0,0" />
                                 </UniformGrid>
                             </StackPanel>
                         </ContentControl>
 
-                        <ContentControl Style="{StaticResource Card}" Margin="0,16,0,0">
+                        <ContentControl Style="{DynamicResource Card}" Margin="0,16,0,0">
                             <StackPanel>
                                 <shared:BubbleText Text="OPTIONS" Colors="Lime" Size="19" HorizontalAlignment="Left" Margin="0,0,0,12" />
-                                <TextBlock Text="Look" Style="{StaticResource Body}" FontWeight="Heavy" Margin="0,0,0,6" />
+                                <TextBlock Text="Look" Style="{DynamicResource Body}" FontWeight="Heavy" Margin="0,0,0,6" />
                                 <WrapPanel Margin="0,0,0,14">
-                                    <RadioButton x:Name="ThemeAuto" Style="{StaticResource Pill}" Content="Auto" Tag="Auto" GroupName="Theme" Checked="Theme_Checked" ToolTip="Follow Windows" Margin="0,0,6,6" />
-                                    <RadioButton x:Name="ThemeLight" Style="{StaticResource Pill}" Content="Light" Tag="Light" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6" />
-                                    <RadioButton x:Name="ThemeDark" Style="{StaticResource Pill}" Content="Dark" Tag="Dark" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6" />
-                                    <RadioButton x:Name="Theme1x" Style="{StaticResource Pill}" Content="1x1x1x1" Tag="1x1x1x1" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6"
+                                    <RadioButton x:Name="ThemeAuto" Style="{DynamicResource Pill}" Content="Auto" Tag="Auto" GroupName="Theme" Checked="Theme_Checked" ToolTip="Follow Windows" Margin="0,0,6,6" />
+                                    <RadioButton x:Name="ThemeLight" Style="{DynamicResource Pill}" Content="Light" Tag="Light" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6" />
+                                    <RadioButton x:Name="ThemeDark" Style="{DynamicResource Pill}" Content="Dark" Tag="Dark" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6" />
+                                    <RadioButton x:Name="Theme1x" Style="{DynamicResource Pill}" Content="1x1x1x1" Tag="1x1x1x1" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6"
                                                  ToolTip="Black, neon green and red" />
-                                    <RadioButton x:Name="ThemeSixer" Style="{StaticResource Pill}" Content="Sixer" Tag="Sixer" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6"
+                                    <RadioButton x:Name="ThemeSixer" Style="{DynamicResource Pill}" Content="Sixer" Tag="Sixer" GroupName="Theme" Checked="Theme_Checked" Margin="0,0,6,6"
                                                  ToolTip="Maroon, crimson and pale pink" />
                                 </WrapPanel>
-                                <CheckBox x:Name="KeepToggle" Style="{StaticResource Toggle}" Checked="KeepToggle_Changed" Unchecked="KeepToggle_Changed">
+                                <CheckBox x:Name="KeepToggle" Style="{DynamicResource Toggle}" Checked="KeepToggle_Changed" Unchecked="KeepToggle_Changed">
                                     <StackPanel>
-                                        <TextBlock Text="Keep cursors after Roblox updates" Style="{StaticResource Body}" FontWeight="Heavy" />
-                                        <TextBlock Text="A tiny tray helper starts with Windows and puts them back." Style="{StaticResource Muted}" />
+                                        <TextBlock Text="Keep cursors after Roblox updates" Style="{DynamicResource Body}" FontWeight="Heavy" />
+                                        <TextBlock Text="A tiny tray helper starts with Windows and puts them back." Style="{DynamicResource Muted}" />
                                     </StackPanel>
                                 </CheckBox>
-                                <CheckBox x:Name="UpdatesToggle" Style="{StaticResource Toggle}" Margin="0,12,0,0" Checked="UpdatesToggle_Changed" Unchecked="UpdatesToggle_Changed">
+                                <CheckBox x:Name="UpdatesToggle" Style="{DynamicResource Toggle}" Margin="0,12,0,0" Checked="UpdatesToggle_Changed" Unchecked="UpdatesToggle_Changed">
                                     <StackPanel>
-                                        <TextBlock Text="Tell me about app updates" Style="{StaticResource Body}" FontWeight="Heavy" />
-                                        <TextBlock Text="Checks GitHub when the app opens." Style="{StaticResource Muted}" />
+                                        <TextBlock Text="Tell me about app updates" Style="{DynamicResource Body}" FontWeight="Heavy" />
+                                        <TextBlock Text="Checks GitHub when the app opens." Style="{DynamicResource Muted}" />
                                     </StackPanel>
                                 </CheckBox>
                             </StackPanel>
@@ -310,38 +302,32 @@
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <Grid Margin="10,0,0,0">
-                    <!-- speech bubble with a little tail -->
-                    <Border Margin="5,5,0,0" CornerRadius="22" Background="{DynamicResource Shadow}" />
-                    <Path Data="M0,0 L-14,16 L18,0 Z" Fill="{DynamicResource Paper}" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" StrokeLineJoin="Round"
-                          HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="22,0,0,-9" />
-                    <Border Margin="0,0,5,5" CornerRadius="22" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" Padding="16,10">
+                <ContentControl Style="{DynamicResource Bubble}">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <Ellipse x:Name="StatusDot" Width="15" Height="15" Fill="{DynamicResource Lime}" Stroke="{DynamicResource Outline}" StrokeThickness="2" VerticalAlignment="Center" />
-                            <TextBlock x:Name="StatusText" Style="{StaticResource Body}" Margin="10,0,0,0" VerticalAlignment="Center" Text="Ready." />
+                            <TextBlock x:Name="StatusText" Style="{DynamicResource Body}" Margin="10,0,0,0" VerticalAlignment="Center" Text="Ready." />
                         </StackPanel>
-                    </Border>
-                </Grid>
+                </ContentControl>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="16,0,0,0">
-                    <Button x:Name="RestoreButton" Content="Restore defaults" Style="{StaticResource TealButton}" Click="Restore_Click" Margin="0,0,12,0" Padding="18,12" />
-                    <Button x:Name="ApplyButton" Content="Apply cursors" Style="{StaticResource CoralButton}" Click="Apply_Click" FontSize="18" Padding="32,12" />
+                    <Button x:Name="RestoreButton" Content="Restore defaults" Style="{DynamicResource TealButton}" Click="Restore_Click" Margin="0,0,12,0" Padding="18,12" />
+                    <Button x:Name="ApplyButton" Content="Apply cursors" Style="{DynamicResource CoralButton}" Click="Apply_Click" FontSize="18" Padding="32,12" />
                 </StackPanel>
             </Grid>
         </Grid>
 
         <!-- Roblox ID popup -->
         <Grid x:Name="IdOverlay" Background="{DynamicResource Overlay}" Visibility="Collapsed">
-            <ContentControl Style="{StaticResource Card}" Width="470" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24,20">
+            <ContentControl Style="{DynamicResource Card}" Width="470" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24,20">
                 <StackPanel>
-                    <TextBlock x:Name="IdTitle" Text="Get a cursor from Roblox" Style="{StaticResource H2}" FontSize="19" />
-                    <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,14"
+                    <TextBlock x:Name="IdTitle" Text="Get a cursor from Roblox" Style="{DynamicResource H2}" FontSize="19" />
+                    <TextBlock Style="{DynamicResource Muted}" Margin="0,4,0,14"
                                Text="Paste a decal or image ID, or its Creator Store link. Example: 52611637" />
-                    <TextBox x:Name="IdBox" Style="{StaticResource Field}" KeyDown="IdBox_KeyDown" />
-                    <TextBlock x:Name="IdError" Style="{StaticResource Body}" Foreground="{DynamicResource WarnText}" Margin="0,10,0,0" Visibility="Collapsed" />
-                    <TextBlock x:Name="IdBusy" Style="{StaticResource Muted}" Margin="0,10,0,0" Text="Asking Roblox for the picture..." Visibility="Collapsed" />
+                    <TextBox x:Name="IdBox" Style="{DynamicResource Field}" KeyDown="IdBox_KeyDown" />
+                    <TextBlock x:Name="IdError" Style="{DynamicResource Body}" Foreground="{DynamicResource WarnText}" Margin="0,10,0,0" Visibility="Collapsed" />
+                    <TextBlock x:Name="IdBusy" Style="{DynamicResource Muted}" Margin="0,10,0,0" Text="Asking Roblox for the picture..." Visibility="Collapsed" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-                        <Button Content="Cancel" Style="{StaticResource Chunky}" Click="IdCancel_Click" Margin="0,0,10,0" />
-                        <Button x:Name="IdFetchButton" Content="Get it" Style="{StaticResource CoralButton}" Click="IdFetch_Click" />
+                        <Button Content="Cancel" Style="{DynamicResource Chunky}" Click="IdCancel_Click" Margin="0,0,10,0" />
+                        <Button x:Name="IdFetchButton" Content="Get it" Style="{DynamicResource CoralButton}" Click="IdFetch_Click" />
                     </StackPanel>
                 </StackPanel>
             </ContentControl>
@@ -349,13 +335,13 @@
 
         <!-- Confirm popup -->
         <Grid x:Name="ConfirmOverlay" Background="{DynamicResource Overlay}" Visibility="Collapsed">
-            <ContentControl Style="{StaticResource Card}" Width="470" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24,20">
+            <ContentControl Style="{DynamicResource Card}" Width="470" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24,20">
                 <StackPanel>
-                    <TextBlock x:Name="ConfirmTitle" Style="{StaticResource H2}" FontSize="19" />
-                    <TextBlock x:Name="ConfirmBody" Style="{StaticResource Body}" Margin="0,8,0,0" MaxHeight="260" />
+                    <TextBlock x:Name="ConfirmTitle" Style="{DynamicResource H2}" FontSize="19" />
+                    <TextBlock x:Name="ConfirmBody" Style="{DynamicResource Body}" Margin="0,8,0,0" MaxHeight="260" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
-                        <Button Content="Cancel" Style="{StaticResource Chunky}" Click="ConfirmNo_Click" Margin="0,0,10,0" />
-                        <Button x:Name="ConfirmYes" Style="{StaticResource CoralButton}" Click="ConfirmYes_Click" />
+                        <Button Content="Cancel" Style="{DynamicResource Chunky}" Click="ConfirmNo_Click" Margin="0,0,10,0" />
+                        <Button x:Name="ConfirmYes" Style="{DynamicResource CoralButton}" Click="ConfirmYes_Click" />
                     </StackPanel>
                 </StackPanel>
             </ContentControl>

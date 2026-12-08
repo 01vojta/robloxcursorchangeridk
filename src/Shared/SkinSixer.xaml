@@ -1,0 +1,500 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        Sixer: chunky, glossy, cel-shaded game buttons. Thick dark outlines, a darker "base" under every
+        button, a shaded lower half and a white gloss streak on top. Colours come from ColorsSixer.xaml;
+        the shade layers are see-through black/white so they work on every colour.
+        Only the styles that look different are redefined; everything else comes from Theme.xaml.
+    -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Theme.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <FontFamily x:Key="UiFont">Segoe UI</FontFamily>
+    <FontFamily x:Key="HeadFont">Segoe UI Black</FontFamily>
+    <sys:Boolean x:Key="LetterWiggle">False</sys:Boolean>
+    <sys:Double x:Key="LetterRim">0.24</sys:Double>
+
+    <Geometry x:Key="Heart">M10,18 C10,18 0,11.5 0,5.5 C0,2.5 2.3,0 5.2,0 C7.3,0 9,1.3 10,3 C11,1.3 12.7,0 14.8,0 C17.7,0 20,2.5 20,5.5 C20,11.5 10,18 10,18 Z</Geometry>
+    <Geometry x:Key="Diamond">M10,0 L20,10 L10,20 L0,10 Z</Geometry>
+    <SolidColorBrush x:Key="Gloss" Color="#8CFFFFFF" />
+    <SolidColorBrush x:Key="GlossSoft" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="CelShade" Color="#2E000000" />
+    <SolidColorBrush x:Key="BaseShade" Color="#73000000" />
+    <SolidColorBrush x:Key="HoverLight" Color="#26FFFFFF" />
+    <DropShadowEffect x:Key="TextPop" Color="#000000" ShadowDepth="1.6" Direction="270" BlurRadius="0" Opacity="0.45" />
+
+    <Style x:Key="Body" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style x:Key="Muted" TargetType="TextBlock" BasedOn="{StaticResource Body}">
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource InkSoft}" />
+    </Style>
+
+    <!-- Backdrop: plain maroon with faint tail-tip diamonds and a few glossy hearts -->
+    <DrawingBrush x:Key="DiamondTile" TileMode="Tile" Viewport="0,0,46,46" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H46 V46 H0 Z" />
+                <GeometryDrawing Brush="#0DFFFFFF" Geometry="M23,15 L31,23 L23,31 L15,23 Z" />
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <Style x:Key="Backdrop" TargetType="ContentControl">
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Rectangle Fill="{DynamicResource Bg}" />
+                        <Rectangle Fill="{StaticResource DiamondTile}" />
+                        <Canvas>
+                            <Path Data="{StaticResource Heart}" Fill="{DynamicResource Pink}" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" Stretch="Uniform" Width="26" Height="24" Canvas.Left="452" Canvas.Top="10" />
+                            <Ellipse Fill="{StaticResource Gloss}" Width="6" Height="5" Canvas.Left="458" Canvas.Top="15" />
+                            <Path Data="{StaticResource Diamond}" Fill="{DynamicResource Orange}" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" Stretch="Uniform" Width="16" Height="16" Canvas.Left="488" Canvas.Top="38" />
+                            <Path Data="{StaticResource Heart}" Fill="{DynamicResource Purple}" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" Stretch="Uniform" Width="20" Height="18" Canvas.Left="4" Canvas.Top="300" />
+                            <Path Data="{StaticResource Diamond}" Fill="{DynamicResource Pink}" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" Stretch="Uniform" Width="14" Height="14" Canvas.Left="4" Canvas.Top="560" />
+                        </Canvas>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Card: glossy game panel sitting on a darker base -->
+    <Style x:Key="Card" TargetType="ContentControl">
+        <Setter Property="Padding" Value="18,16" />
+        <Setter Property="Background" Value="{DynamicResource Paper}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border Margin="0,8,0,0" CornerRadius="26" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Outline}" BorderThickness="3">
+                            <Border CornerRadius="23" Background="{StaticResource BaseShade}" />
+                        </Border>
+                        <Border Margin="0,0,0,8" CornerRadius="26" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Outline}" BorderThickness="3">
+                            <Grid>
+                                <Border CornerRadius="0,0,23,23" Background="{StaticResource CelShade}" Height="34" VerticalAlignment="Bottom" />
+                                <Border CornerRadius="18" Background="{StaticResource GlossSoft}" Height="44" VerticalAlignment="Top" Margin="10,6,60,0" />
+                                <Border CornerRadius="3" Background="{StaticResource Gloss}" Width="46" Height="6" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,9,0,0" />
+                                <Ellipse Fill="{StaticResource Gloss}" Width="6" Height="6" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="72,9,0,0" />
+                                <ContentPresenter Margin="{TemplateBinding Padding}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Panel" TargetType="ContentControl">
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border Margin="0,5,0,0" CornerRadius="20" Background="{DynamicResource PaperAlt}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5">
+                            <Border CornerRadius="18" Background="{StaticResource BaseShade}" />
+                        </Border>
+                        <Border Margin="0,0,0,5" CornerRadius="20" Background="{DynamicResource PaperAlt}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5">
+                            <Grid>
+                                <Border CornerRadius="0,0,18,18" Background="{StaticResource CelShade}" Height="22" VerticalAlignment="Bottom" />
+                                <Border CornerRadius="3" Background="{StaticResource Gloss}" Width="30" Height="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14,7,0,0" />
+                                <ContentPresenter Margin="{TemplateBinding Padding}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Well" TargetType="Border">
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Background" Value="{DynamicResource ListBg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Outline}" />
+        <Setter Property="BorderThickness" Value="3,5,3,3" />
+    </Style>
+
+    <Style x:Key="Bubble" TargetType="ContentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border Margin="0,6,0,0" CornerRadius="22" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Outline}" BorderThickness="3">
+                            <Border CornerRadius="20" Background="{StaticResource BaseShade}" />
+                        </Border>
+                        <Border Margin="0,0,0,6" CornerRadius="22" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Outline}" BorderThickness="3">
+                            <Grid>
+                                <Border CornerRadius="0,0,19,19" Background="{StaticResource CelShade}" Height="16" VerticalAlignment="Bottom" />
+                                <Border CornerRadius="3" Background="{StaticResource Gloss}" Width="38" Height="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="18,6,0,0" />
+                                <ContentPresenter VerticalAlignment="Center" Margin="16,10" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Glossy cel-shaded game button -->
+    <Style x:Key="Chunky" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
+        <Setter Property="FontWeight" Value="Black" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        <Setter Property="Background" Value="{DynamicResource PaperAlt}" />
+        <Setter Property="Padding" Value="18,9" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="RenderTransform">
+            <Setter.Value>
+                <TranslateTransform />
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="Base" Margin="0,5,0,0" CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Outline}" BorderThickness="3">
+                            <Border CornerRadius="13" Background="{StaticResource BaseShade}" />
+                        </Border>
+                        <Border x:Name="Face" Margin="0,0,0,5" CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Outline}" BorderThickness="3">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="3*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Row="1" Grid.ColumnSpan="2" CornerRadius="0,0,13,13" Background="{StaticResource CelShade}" />
+                                <Border Grid.Row="0" CornerRadius="3" Background="{StaticResource Gloss}" Height="5" VerticalAlignment="Top" Margin="9,4,4,0" />
+                                <Ellipse Grid.Row="0" Grid.Column="1" Fill="{StaticResource Gloss}" Width="5" Height="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2,4,0,0" />
+                                <Border x:Name="Hi" Grid.RowSpan="2" Grid.ColumnSpan="2" CornerRadius="13" Background="Transparent" />
+                                <TextBlock x:Name="Label" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="{TemplateBinding Padding}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Effect="{StaticResource TextPop}"
+                                           Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Upper}}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Hi" Property="Background" Value="{StaticResource HoverLight}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Face" Property="Margin" Value="0,4,0,1" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource Sticker}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="CoralButton" TargetType="Button" BasedOn="{StaticResource Chunky}">
+        <Setter Property="Background" Value="{DynamicResource Pink}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnColor}" />
+    </Style>
+    <Style x:Key="TealButton" TargetType="Button" BasedOn="{StaticResource Chunky}">
+        <Setter Property="Background" Value="{DynamicResource Purple}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnColor}" />
+    </Style>
+    <Style x:Key="YellowButton" TargetType="Button" BasedOn="{StaticResource Chunky}">
+        <Setter Property="Background" Value="{DynamicResource Yellow}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnLight}" />
+    </Style>
+    <Style x:Key="OrangeButton" TargetType="Button" BasedOn="{StaticResource Chunky}">
+        <Setter Property="Background" Value="{DynamicResource Orange}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnColor}" />
+    </Style>
+    <Style x:Key="CyanButton" TargetType="Button" BasedOn="{StaticResource Chunky}">
+        <Setter Property="Background" Value="{DynamicResource Cyan}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnLight}" />
+    </Style>
+    <Style x:Key="SmallButton" TargetType="Button" BasedOn="{StaticResource Chunky}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Padding" Value="11,5" />
+    </Style>
+    <Style x:Key="SmallYellowButton" TargetType="Button" BasedOn="{StaticResource YellowButton}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Padding" Value="11,5" />
+    </Style>
+    <Style x:Key="SmallTealButton" TargetType="Button" BasedOn="{StaticResource TealButton}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Padding" Value="11,5" />
+    </Style>
+    <Style x:Key="SmallCyanButton" TargetType="Button" BasedOn="{StaticResource CyanButton}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Padding" Value="11,5" />
+    </Style>
+    <Style x:Key="SmallPinkButton" TargetType="Button" BasedOn="{StaticResource CoralButton}">
+        <Setter Property="FontSize" Value="11.5" />
+        <Setter Property="Padding" Value="11,5" />
+    </Style>
+
+    <!-- Round glossy icon buttons -->
+    <Style x:Key="TitleButton" TargetType="Button">
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="{DynamicResource Yellow}" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse Margin="0,4,0,0" Fill="{TemplateBinding Background}" Stroke="{DynamicResource Outline}" StrokeThickness="3" />
+                        <Ellipse Margin="0,4,0,0" Fill="{StaticResource BaseShade}" />
+                        <Grid x:Name="F" Margin="0,0,0,4">
+                            <Ellipse Fill="{TemplateBinding Background}" Stroke="{DynamicResource Outline}" StrokeThickness="3" />
+                            <Ellipse Fill="{StaticResource CelShade}" Margin="3,14,3,3" />
+                            <Ellipse Fill="{StaticResource Gloss}" Width="9" Height="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="8,7,0,0" />
+                            <Ellipse x:Name="Hi" Fill="Transparent" Margin="3" />
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Hi" Property="Fill" Value="{StaticResource HoverLight}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="F" Property="Margin" Value="0,3,0,1" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Toggle: glossy capsule, crimson off, pink on -->
+    <Style x:Key="Toggle" TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="62" Height="34" VerticalAlignment="Center">
+                            <Border x:Name="Track" CornerRadius="17" Background="{DynamicResource PinkSoft}" BorderBrush="{DynamicResource Outline}" BorderThickness="3">
+                                <Grid>
+                                    <Border CornerRadius="14,14,0,0" Background="{StaticResource CelShade}" Height="10" VerticalAlignment="Top" />
+                                    <Grid x:Name="Knob" Width="24" Height="24" HorizontalAlignment="Left" Margin="2,0">
+                                        <Ellipse Fill="White" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" />
+                                        <Ellipse Fill="#33000000" Margin="3,12,3,3" />
+                                        <Ellipse Fill="White" Width="6" Height="4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="6,5,0,0" />
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ContentPresenter Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Track" Property="Background" Value="{DynamicResource Pink}" />
+                            <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Track" Property="Background" Value="{DynamicResource Stripes}" />
+                            <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Center" />
+                            <Setter TargetName="Knob" Property="Opacity" Value="0.5" />
+                            <Setter Property="Foreground" Value="{DynamicResource InkSoft}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Choice: small glossy keys, pale pink when picked -->
+    <Style x:Key="Pill" TargetType="RadioButton">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
+        <Setter Property="FontWeight" Value="Black" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                        <Border x:Name="Base" Margin="0,4,0,0" CornerRadius="14" Background="{DynamicResource PaperAlt}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5">
+                            <Border CornerRadius="12" Background="{StaticResource BaseShade}" />
+                        </Border>
+                        <Border x:Name="B" Margin="0,0,0,4" CornerRadius="14" Background="{DynamicResource PaperAlt}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5">
+                            <Grid>
+                                <Border CornerRadius="0,0,11,11" Background="{StaticResource CelShade}" Height="11" VerticalAlignment="Bottom" />
+                                <Border CornerRadius="2" Background="{StaticResource Gloss}" Width="14" Height="4" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="7,3,0,0" />
+                                <TextBlock Margin="13,6" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Upper}}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="B" Property="Background" Value="{DynamicResource PinkSoft}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="B" Property="Background" Value="{DynamicResource Yellow}" />
+                            <Setter TargetName="Base" Property="Background" Value="{DynamicResource Yellow}" />
+                            <Setter Property="Foreground" Value="{DynamicResource OnLight}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Slider: a health bar with a glossy heart knob -->
+    <Style x:Key="SixerFill" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RepeatButton">
+                    <Border Height="18" CornerRadius="9,0,0,9" Background="{DynamicResource Pink}" BorderBrush="{DynamicResource Outline}" BorderThickness="3,3,0,3">
+                        <Border CornerRadius="2" Background="{StaticResource Gloss}" Height="3" VerticalAlignment="Top" Margin="6,2,10,0" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="SixerKnob" TargetType="Thumb">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Grid Width="32" Height="30">
+                        <Path Data="{StaticResource Heart}" Stretch="Uniform" Fill="{DynamicResource Outline}" Margin="0,3,0,0" />
+                        <Path x:Name="H" Data="{StaticResource Heart}" Stretch="Uniform" Fill="{DynamicResource Pink}" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" Margin="0,0,0,3" />
+                        <Ellipse Fill="{StaticResource Gloss}" Width="6" Height="5" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="7,5,0,0" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="H" Property="Fill" Value="{DynamicResource Cyan}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ChunkySlider" TargetType="Slider">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid>
+                        <Border x:Name="Rail" Height="18" CornerRadius="9" Background="{DynamicResource Sticker}" VerticalAlignment="Center"
+                                BorderBrush="{DynamicResource Outline}" BorderThickness="3" />
+                        <Track x:Name="PART_Track">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource SixerFill}" Margin="0,0,-14,0" />
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource SliderBlank}" />
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Style="{StaticResource SixerKnob}" />
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.5" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Text field: sunk into the panel -->
+    <Style x:Key="Field" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Foreground" Value="{DynamicResource Ink}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource Ink}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Pink}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="B" CornerRadius="14" Background="{DynamicResource ListBg}" BorderBrush="{DynamicResource Outline}" BorderThickness="3,5,3,3" Padding="10,6">
+                        <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="B" Property="BorderBrush" Value="{DynamicResource Pink}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Chip" TargetType="Border">
+        <Setter Property="CornerRadius" Value="11" />
+        <Setter Property="Padding" Value="9,3" />
+        <Setter Property="BorderThickness" Value="2.5,2.5,2.5,4" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Outline}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="14" />
+        <Setter Property="MinWidth" Value="14" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Track x:Name="PART_Track" IsDirectionReversed="True">
+                        <Track.Thumb>
+                            <Thumb>
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Border CornerRadius="6" Background="{DynamicResource ScrollThumb}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" Margin="1,2">
+                                            <Border CornerRadius="2" Background="{StaticResource Gloss}" Width="3" HorizontalAlignment="Left" Margin="1.5,5" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Track.Thumb>
+                    </Track>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

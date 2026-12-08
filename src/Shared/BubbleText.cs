@@ -35,18 +35,22 @@ namespace RobloxCursorChanger.Shared
         public string Colors { get => (string)GetValue(ColorsProperty); set => SetValue(ColorsProperty, value); }
         public bool Wiggle { get => (bool)GetValue(WiggleProperty); set => SetValue(WiggleProperty, value); }
 
-        static readonly Typeface Face = new Typeface(new FontFamily("Segoe UI Black"), FontStyles.Normal, FontWeights.Black, FontStretches.Normal);
+        // The theme can change the lettering: font (HeadFont), wobble (LetterWiggle) and sticker rim size (LetterRim).
+        Typeface Face => new Typeface(TryFindResource("HeadFont") as FontFamily ?? new FontFamily("Segoe UI Black"),
+                                      FontStyles.Normal, FontWeights.Black, FontStretches.Normal);
+        bool ThemeWiggle => !(TryFindResource("LetterWiggle") is bool b) || b;
+        double RimFactor => TryFindResource("LetterRim") is double d ? d : 0.30;
 
         public BubbleText()
         {
             SnapsToDevicePixels = false;
-            Loaded += (s, e) => ThemeManager.Changed += OnTheme;
+            Loaded += (s, e) => { ThemeManager.Changed += OnTheme; InvalidateMeasure(); };
             Unloaded += (s, e) => ThemeManager.Changed -= OnTheme;
         }
 
-        void OnTheme(object sender, EventArgs e) => InvalidateVisual();
+        void OnTheme(object sender, EventArgs e) { InvalidateMeasure(); InvalidateVisual(); }
 
-        double Rim => Size * 0.30;
+        double Rim => Size * RimFactor;
         double Spacing => Size * 0.04;
 
         FormattedText Glyph(string ch) =>
@@ -84,7 +88,7 @@ namespace RobloxCursorChanger.Shared
                 if (!char.IsWhiteSpace(text[i]))
                 {
                     var g = ft.BuildGeometry(new Point(x, Rim + Size * 0.08));
-                    if (Wiggle)
+                    if (Wiggle && ThemeWiggle)
                     {
                         var b = g.Bounds;
                         var t = new TransformGroup();

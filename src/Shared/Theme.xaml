@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:shared="clr-namespace:RobloxCursorChanger.Shared">
+                    xmlns:shared="clr-namespace:RobloxCursorChanger.Shared"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
     <!--
         Silly sticker style: loud flat colours, thick dark outlines, white sticker rims,
@@ -15,21 +16,89 @@
     <FontFamily x:Key="UiFont">Comic Sans MS, Segoe UI</FontFamily>
     <FontFamily x:Key="HeadFont">Segoe UI Black</FontFamily>
     <shared:UpperConverter x:Key="Upper" />
+    <sys:Boolean x:Key="LetterWiggle">True</sys:Boolean>
+    <sys:Double x:Key="LetterRim">0.30</sys:Double>
+
+    <!-- Window backdrop: graph paper with a few doodled sparkles -->
+    <Style x:Key="Backdrop" TargetType="ContentControl">
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Rectangle Fill="{DynamicResource BgGrid}" />
+                        <Canvas>
+                            <Path Data="{StaticResource Sparkle}" Fill="{DynamicResource Yellow}" Width="30" Height="30" Canvas.Left="440" Canvas.Top="8" Stretch="Uniform" Stroke="{DynamicResource Outline}" StrokeThickness="2" />
+                            <Path Data="{StaticResource Sparkle}" Fill="{DynamicResource Cyan}" Width="16" Height="16" Canvas.Left="478" Canvas.Top="36" Stretch="Uniform" Stroke="{DynamicResource Outline}" StrokeThickness="2" />
+                            <Path Data="{StaticResource Star}" Fill="{DynamicResource Pink}" Width="22" Height="22" Canvas.Left="6" Canvas.Top="300" Stretch="Uniform" Stroke="{DynamicResource Outline}" StrokeThickness="2" />
+                            <Path Data="{StaticResource Star}" Fill="{DynamicResource Purple}" Width="16" Height="16" Canvas.Left="2" Canvas.Top="560" Stretch="Uniform" Stroke="{DynamicResource Outline}" StrokeThickness="2" />
+                            <Path Data="{StaticResource Sparkle}" Fill="{DynamicResource Lime}" Width="18" Height="18" Canvas.Left="690" Canvas.Top="20" Stretch="Uniform" Stroke="{DynamicResource Outline}" StrokeThickness="2" />
+                        </Canvas>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Inner panel (each cursor slot) -->
+    <Style x:Key="Panel" TargetType="ContentControl">
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border Margin="4,4,0,0" CornerRadius="16" Background="{DynamicResource Shadow}" />
+                        <Border Margin="0,0,4,4" CornerRadius="16" Background="{DynamicResource PaperAlt}" BorderBrush="{DynamicResource Outline}"
+                                BorderThickness="2.5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Sunken list area (presets) -->
+    <Style x:Key="Well" TargetType="Border">
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Background" Value="{DynamicResource ListBg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Outline}" />
+        <Setter Property="BorderThickness" Value="2.5" />
+    </Style>
+
+    <!-- Status line: a speech bubble with a little tail -->
+    <Style x:Key="Bubble" TargetType="ContentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid Margin="10,0,0,0">
+                        <Border Margin="5,5,0,0" CornerRadius="22" Background="{DynamicResource Shadow}" />
+                        <Path Data="M0,0 L-14,16 L18,0 Z" Fill="{DynamicResource Paper}" Stroke="{DynamicResource Outline}" StrokeThickness="2.5" StrokeLineJoin="Round"
+                              HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="22,0,0,-9" />
+                        <Border Margin="0,0,5,5" CornerRadius="22" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" Padding="16,10">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 
     <Style x:Key="H1" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource HeadFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
         <Setter Property="FontWeight" Value="Black" />
         <Setter Property="FontSize" Value="23" />
         <Setter Property="Foreground" Value="{DynamicResource Ink}" />
     </Style>
     <Style x:Key="H2" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource HeadFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
         <Setter Property="FontWeight" Value="Black" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="Foreground" Value="{DynamicResource Ink}" />
     </Style>
     <Style x:Key="Body" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="Foreground" Value="{DynamicResource Ink}" />
@@ -64,7 +133,7 @@
 
     <!-- Bubbly button: outlined pill with a block shadow, a little crooked like a doodle. -->
     <Style x:Key="Chunky" TargetType="Button">
-        <Setter Property="FontFamily" Value="{StaticResource HeadFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
         <Setter Property="FontWeight" Value="Black" />
         <Setter Property="FontSize" Value="13.5" />
         <Setter Property="Foreground" Value="{DynamicResource Ink}" />
@@ -208,7 +277,7 @@
     <Style x:Key="Toggle" TargetType="CheckBox">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Foreground" Value="{DynamicResource Ink}" />
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="13.5" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -262,7 +331,7 @@
     <Style x:Key="Pill" TargetType="RadioButton">
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Foreground" Value="{DynamicResource Ink}" />
-        <Setter Property="FontFamily" Value="{StaticResource HeadFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource HeadFont}" />
         <Setter Property="FontWeight" Value="Black" />
         <Setter Property="FontSize" Value="13" />
         <Setter Property="Margin" Value="0,0,8,0" />
@@ -375,7 +444,7 @@
 
     <!-- Text field: outlined bubble, pink outline while typing -->
     <Style x:Key="Field" TargetType="TextBox">
-        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="Foreground" Value="{DynamicResource Ink}" />
