@@ -190,15 +190,95 @@ namespace RobloxCursorChanger
             }
         }
 
+        // ---------- swapping pictures between cursors ----------
+
+        const string SlotDragFormat = "RobloxCursorChanger.SlotKey";
+        Point _thumbDown;
+        bool _thumbPressed, _thumbDragged;
+
+        void Thumb_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            _thumbDown = e.GetPosition(this);
+            _thumbPressed = true;
+            _thumbDragged = false;
+        }
+
+        void Thumb_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (!_thumbPressed || e.LeftButton != MouseButtonState.Pressed) return;
+            var slot = SlotOf(sender);
+            if (slot == null || !slot.HasImage) return;
+            var d = e.GetPosition(this) - _thumbDown;
+            if (Math.Abs(d.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(d.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+            _thumbDragged = true;
+            _thumbPressed = false;
+            DragDrop.DoDragDrop((DependencyObject)sender, new DataObject(SlotDragFormat, slot.Key), DragDropEffects.Move);
+        }
+
+        void Thumb_MouseUp(object sender, MouseButtonEventArgs e)
+        {
+            bool click = _thumbPressed && !_thumbDragged;
+            _thumbPressed = false;
+            if (click) SlotEdit_Click(sender, e);
+        }
+
+        /// <summary>Swaps the pictures of two cursors (a move when the other one is empty).</summary>
+        void SwapSlots(SlotModel from, SlotModel to)
+        {
+            if (from == null || to == null || from == to) return;
+            string a = from.SourcePath, b = to.SourcePath;
+            SetSlot(to, a);
+            SetSlot(from, b);
+            SetStatus(b == null
+                ? $"Moved the picture from {from.DisplayName} to {to.DisplayName}. Press Apply cursors when you're ready."
+                : $"Swapped {from.DisplayName} and {to.DisplayName}. Press Apply cursors when you're ready.", Tone.Ok);
+        }
+
+        void Slot_ContextMenuOpening(object sender, ContextMenuEventArgs e)
+        {
+            var slot = SlotOf(sender);
+            var menu = ((FrameworkElement)sender).ContextMenu;
+            if (slot == null || menu == null) { e.Handled = true; return; }
+            menu.Items.Clear();
+            foreach (var other in _slots.Where(s => s != slot))
+            {
+                if (!slot.HasImage && !other.HasImage) continue;
+                var target = other;
+                string header = !other.HasImage ? $"Move to {other.DisplayName}"
+                              : !slot.HasImage ? $"Take {other.DisplayName}'s picture"
+                              : $"Swap with {other.DisplayName}";
+                var item = new MenuItem { Header = header };
+                item.Click += (s, a) => SwapSlots(slot, target);
+                menu.Items.Add(item);
+            }
+            if (slot.HasImage)
+            {
+                menu.Items.Add(new Separator());
+                var edit = new MenuItem { Header = "Edit picture…" };
+                edit.Click += (s, a) => SlotEdit_Click(sender, a);
+                menu.Items.Add(edit);
+                var clear = new MenuItem { Header = "Back to Roblox's default" };
+                clear.Click += (s, a) => SlotClear_Click(sender, a);
+                menu.Items.Add(clear);
+            }
+            if (menu.Items.Count == 0) e.Handled = true;
+        }
+
         void Slot_DragOver(object sender, DragEventArgs e)
         {
-            e.Effects = e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
+            e.Effects = e.Data.GetDataPresent(SlotDragFormat) ? DragDropEffects.Move
+                      : e.Data.GetDataPresent(DataFormats.FileDrop) ? DragDropEffects.Copy : DragDropEffects.None;
             e.Handled = true;
         }
 
         void Slot_Drop(object sender, DragEventArgs e)
         {
             var slot = SlotOf(sender);
+            if (slot != null && e.Data.GetData(SlotDragFormat) is string key)
+            {
+                SwapSlots(_slots.FirstOrDefault(s => s.Key == key), slot);
+                return;
+            }
             if (slot != null && e.Data.GetData(DataFormats.FileDrop) is string[] files && files.Length > 0)
             {
                 SetSlot(slot, files[0]);

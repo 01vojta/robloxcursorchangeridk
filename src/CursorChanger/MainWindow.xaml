@@ -15,7 +15,11 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
         <DataTemplate x:Key="SlotTemplate">
-            <Grid Margin="0,0,14,14" AllowDrop="True" Drop="Slot_Drop" DragOver="Slot_DragOver">
+            <Grid Margin="0,0,14,14" AllowDrop="True" Drop="Slot_Drop" DragOver="Slot_DragOver" Background="Transparent"
+                  ContextMenuOpening="Slot_ContextMenuOpening">
+                <Grid.ContextMenu>
+                    <ContextMenu />
+                </Grid.ContextMenu>
                 <ContentControl Style="{DynamicResource Panel}">
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -25,7 +29,8 @@
                         <Grid>
                             <Border Width="76" Height="76" CornerRadius="12" Background="{DynamicResource Checker}"
                                     BorderBrush="{DynamicResource Outline}" BorderThickness="2.5" ClipToBounds="True"
-                                    Cursor="Hand" MouseLeftButtonUp="SlotEdit_Click" ToolTip="Click to edit the picture">
+                                    Cursor="Hand" PreviewMouseLeftButtonDown="Thumb_MouseDown" MouseMove="Thumb_MouseMove" MouseLeftButtonUp="Thumb_MouseUp"
+                                    ToolTip="Click to edit. Drag onto another cursor to swap. Right-click for more.">
                                 <Grid>
                                     <Image Source="{Binding Preview}" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
                                     <Grid x:Name="DefaultView">
@@ -194,7 +199,7 @@
                             <StackPanel>
                                 <shared:BubbleText Text="YOUR CURSORS" Colors="Pink" Size="22" HorizontalAlignment="Left" />
                                 <TextBlock Style="{DynamicResource Muted}" Margin="0,2,0,14"
-                                           Text="Pick a picture or a Roblox decal ID for each one. Drop a picture onto a card works too. Empty ones keep Roblox's look." />
+                                           Text="Pick a picture or a Roblox decal ID for each one, or drop a picture onto a card. Drag a card's picture onto another card to swap them. Empty ones keep Roblox's look." />
                                 <ItemsControl x:Name="SlotsList" ItemTemplate="{StaticResource SlotTemplate}" Margin="0,0,-14,-14">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate>
