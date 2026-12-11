@@ -40,6 +40,15 @@ namespace RobloxCursorChanger
         public bool HasImage => !string.IsNullOrEmpty(_sourcePath);
         public string SourceLabel => HasImage ? System.IO.Path.GetFileName(_sourcePath) : "Roblox default";
 
+        ImageSource _original;
+        /// <summary>Roblox's own picture for this cursor, from this PC, or null if it couldn't be found.</summary>
+        public ImageSource Original
+        {
+            get => _original;
+            set { if (Set(ref _original, value)) Raise(nameof(HasOriginal)); }
+        }
+        public bool HasOriginal => _original != null;
+
         ImageSource _preview;
         public ImageSource Preview
         {

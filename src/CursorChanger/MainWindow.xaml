@@ -28,9 +28,18 @@
                                     Cursor="Hand" MouseLeftButtonUp="SlotEdit_Click" ToolTip="Click to edit the picture">
                                 <Grid>
                                     <Image Source="{Binding Preview}" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
-                                    <TextBlock Text="default" Style="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                               x:Name="DefaultText" />
+                                    <Grid x:Name="DefaultView">
+                                        <Border Background="#33202028" />
+                                        <Image Source="{Binding Original}" Stretch="Uniform" Margin="14,10,14,18" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        <TextBlock Text="default" Style="{DynamicResource Muted}" FontSize="10.5" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2" />
+                                    </Grid>
                                 </Grid>
+                            </Border>
+                            <!-- Roblox's own cursor for this slot, read from this PC, so you can see which one you're replacing -->
+                            <Border x:Name="OriginalBadge" Width="36" Height="36" CornerRadius="9" Background="#FF2A2A33" BorderBrush="{DynamicResource Outline}" BorderThickness="2"
+                                    HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-10,-10,0,0" Visibility="Collapsed"
+                                    ToolTip="Roblox's original cursor that this one replaces">
+                                <Image Source="{Binding Original}" Stretch="Uniform" Margin="6" RenderOptions.BitmapScalingMode="HighQuality" />
                             </Border>
                             <Button Content="Edit" Style="{DynamicResource SmallPinkButton}" Click="SlotEdit_Click" Padding="8,2" FontSize="10.5"
                                     HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,-12"
@@ -53,11 +62,15 @@
             </Grid>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding HasImage}" Value="True">
-                    <Setter TargetName="DefaultText" Property="Visibility" Value="Collapsed" />
+                    <Setter TargetName="DefaultView" Property="Visibility" Value="Collapsed" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding HasImage}" Value="False">
-                    <Setter TargetName="DefaultText" Property="Visibility" Value="Visible" />
-                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding HasImage}" Value="True" />
+                        <Condition Binding="{Binding HasOriginal}" Value="True" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter TargetName="OriginalBadge" Property="Visibility" Value="Visible" />
+                </MultiDataTrigger>
             </DataTemplate.Triggers>
         </DataTemplate>
 

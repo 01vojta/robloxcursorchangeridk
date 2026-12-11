@@ -317,6 +317,7 @@ namespace RobloxCursorChanger
                 model.PropertyChanged += Target_PropertyChanged;
                 _targets.Add(model);
             }
+            await LoadOriginalsAsync(found);
             bool any = _targets.Any(t => t.IsAvailable);
             NoTargetsText.Visibility = any ? Visibility.Collapsed : Visibility.Visible;
             if (!any) SetStatus("No Roblox found yet. Install Roblox or open your launcher once, then press Rescan.", Tone.Warn);
@@ -324,6 +325,21 @@ namespace RobloxCursorChanger
             {
                 var names = string.Join(", ", _targets.Where(t => t.IsAvailable).Select(t => t.Name));
                 SetStatus($"Found {names}.");
+            }
+        }
+
+        /// <summary>Finds Roblox's own picture for each cursor on this PC, to show next to the custom one.</summary>
+        async Task LoadOriginalsAsync(IList<LaunchTarget> targets)
+        {
+            foreach (var slot in _slots)
+            {
+                var s = slot.Slot;
+                var image = await Task.Run(() =>
+                {
+                    var path = CursorApplier.FindOriginal(s, targets);
+                    try { return path == null ? null : ImageTools.TrimToVisible(ImageTools.Load(path), 2); } catch { return null; }
+                });
+                slot.Original = image;
             }
         }
 

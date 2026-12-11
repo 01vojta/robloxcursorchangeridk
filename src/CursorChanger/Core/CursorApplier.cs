@@ -161,6 +161,35 @@ namespace RobloxCursorChanger.Core
             return true;
         }
 
+        /// <summary>
+        /// Roblox's own picture for a cursor, read from this PC (never shipped with the app): the newest backup
+        /// we made, or else the file in an installed Roblox version that we haven't replaced. Null if none found.
+        /// </summary>
+        public static string FindOriginal(CursorSlot slot, IEnumerable<LaunchTarget> targets)
+        {
+            try
+            {
+                if (Directory.Exists(BackupRoot))
+                {
+                    var backup = Directory.GetDirectories(BackupRoot)
+                        .Select(d => Path.Combine(d, slot.Key + ".png"))
+                        .Where(File.Exists)
+                        .OrderByDescending(File.GetLastWriteTimeUtc)
+                        .FirstOrDefault();
+                    if (backup != null) return backup;
+                }
+                var state = AppState.Load();
+                foreach (var t in targets)
+                    foreach (var dir in t.PlayerVersionDirs)
+                    {
+                        var path = Path.Combine(dir, slot.RelativePath);
+                        if (File.Exists(path) && !state.IsOurs(FileUtil.HashFile(path))) return path;
+                    }
+            }
+            catch { }
+            return null;
+        }
+
         static string FindBackup(string versionName, string key)
         {
             var exact = Path.Combine(BackupRoot, versionName, key + ".png");

@@ -77,6 +77,18 @@ namespace RobloxCursorChanger.Core
             return maxX < 0 ? new Int32Rect(0, 0, w, h) : new Int32Rect(minX, minY, maxX - minX + 1, maxY - minY + 1);
         }
 
+        /// <summary>Cuts away the empty space around the visible pixels (keeping a little margin), so small icons read well.</summary>
+        public static BitmapSource TrimToVisible(BitmapSource src, int margin)
+        {
+            var r = VisibleBounds(src);
+            int x = Math.Max(0, r.X - margin), y = Math.Max(0, r.Y - margin);
+            int w = Math.Min(src.PixelWidth - x, r.Width + margin * 2), h = Math.Min(src.PixelHeight - y, r.Height + margin * 2);
+            if (w <= 0 || h <= 0) return src;
+            var cropped = new CroppedBitmap(src, new Int32Rect(x, y, w, h));
+            cropped.Freeze();
+            return cropped;
+        }
+
         public static byte[] EncodePng(BitmapSource src)
         {
             var enc = new PngBitmapEncoder();
